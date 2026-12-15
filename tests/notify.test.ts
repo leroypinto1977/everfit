@@ -2,7 +2,10 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 // notify.ts reaches the database through these two; the provider logic under
 // test needs neither.
-vi.mock("@everfit/core/lib/settings", () => ({ getSettings: async () => ({ email_from: "", support_email: "" }) }));
+vi.mock("@everfit/core/lib/settings", () => ({
+  getSettings: async () => ({ email_from: "", support_email: "" }),
+  peekSettings: () => ({ support_email: "care@evherfit.com", lead_email_subject: "New lead {{name}}", lead_email_body: "Call {{name}}" }),
+}));
 vi.mock("@everfit/core/lib/orders", () => ({ logEmailEvent: async () => {} }));
 
 import {
@@ -13,6 +16,9 @@ import {
   sendTestEmail,
   senderIsUsable,
 } from "@everfit/core/lib/notify";
+import { toText } from "@everfit/core/lib/email/render";
+import { emailPreviews } from "@everfit/core/lib/email/samples";
+import * as templates from "@everfit/core/lib/email/templates";
 
 const message = {
   from: "EVHERFIT <orders@evherfit.com>",
@@ -70,7 +76,8 @@ describe("email provider", () => {
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://api.resend.com/emails");
     expect((init.headers as Record<string, string>).authorization).toBe("Bearer re_test");
-    expect(JSON.parse(init.body as string)).toMatchObject({ to: ["owner@example.com"], subject: "[Test] Hello" });
+    // Every send carries a text part, derived from the HTML when the template has none.
+    expect(JSON.parse(init.body as string)).toMatchObject({ to: ["owner@example.com"], subject: "[Test] Hello", text: "Hi" });
 
     vi.stubGlobal("fetch", vi.fn(async () => new Response("domain not verified", { status: 403 })));
     expect((await sendTestEmail("owner@example.com", { subject: "Hello", html: "" })).error).toMatch(/^Resend rejected the send \(403\)/);
@@ -98,5 +105,34 @@ describe("email provider", () => {
 
     vi.stubGlobal("fetch", vi.fn(async () => new Response("restricted_api_key", { status: 401 })));
     expect(await senderIsUsable("orders@evherfit.com")).toBeNull();
+  });
+});
+
+// What keeps these out of Gmail's Promotions tab: no emoji subject, no hidden
+// preview text, one or two links at most, and a readable text part.
+describe("email design", () => {
+  it("renders every template as a plain letter", () => {
+    for (const { key, email } of emailPreviews()) {
+      expect(email.subject, key).not.toMatch(/\p{Extended_Pictographic}/u);
+      expect(email.html, key).not.toContain("display:none");
+      expect(email.html.match(/<a /g)?.length ?? 0, key).toBeLessThanOrEqual(3);
+      expect(toText(email.html), key).not.toMatch(/[<>]|&nbsp;/);
+    }
+  });
+
+  it("turns HTML into text that keeps links and escaped characters", () => {
+    expect(toText('<h1>Hi A &amp; B</h1><p>Order <span>X1</span><br>ships soon</p><p><a href="https://evherfit.com/track">Track</a></p>')).toBe(
+      "Hi A & B\n\nOrder X1\nships soon\n\nTrack: https://evherfit.com/track"
+    );
+  });
+
+  it("escapes what a customer typed into checkout", () => {
+    const { orderConfirmation } = templates;
+    const html = orderConfirmation({
+      id: "o1", amount: 100, discount: 0,
+      customer: { name: "<b>Eve</b>", email: "e@x.in", phone: "9", address: "<img src=x>", city: "c", state: "s", pincode: "1" },
+    } as never).html;
+    expect(html).not.toContain("<b>Eve</b>");
+    expect(html).not.toContain("<img");
   });
 });

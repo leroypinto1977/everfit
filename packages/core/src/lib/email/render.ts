@@ -1,26 +1,22 @@
 /**
- * Email design system for EVHERFIT. Hand-rolled, table-based, inline-styled
- * HTML — the only thing that renders reliably across Gmail, Outlook and Apple
- * Mail. No web fonts (Outlook ignores them), so the wordmark is styled text.
+ * Email design for EVHERFIT: a short letter, not a newsletter. White page, a
+ * text wordmark, one column of copy, plain links and a two-line footer. The
+ * earlier design (colour header bar, pill buttons, footer nav, hidden preview
+ * text) was what Gmail filed under Promotions; a transactional note that looks
+ * like one person wrote it is what lands in Primary.
  *
- * Brand tokens mirror globals.css: indigo #2b337d, deep #232a68, soft #e6e8f4,
- * pink #e56ca5 / soft #fce4ec, ink #22242c, muted #5e6478, page #f4f5f9.
+ * Table-based and inline-styled so it renders the same in Gmail, Outlook and
+ * Apple Mail. No images or web fonts.
  */
 
 import { peekSettings } from "../settings";
 
 export const brand = {
   indigo: "#2b337d",
-  indigoDeep: "#232a68",
-  indigoSoft: "#e6e8f4",
   pink: "#e56ca5",
-  pinkSoft: "#fce4ec",
   ink: "#22242c",
   muted: "#5e6478",
   line: "#e3e5f0",
-  page: "#f4f5f9",
-  card: "#ffffff",
-  white: "#ffffff",
   green: "#1d9e75",
 };
 
@@ -60,28 +56,19 @@ export function esc(s: string) {
 
 /* ---------- components ---------- */
 
-/** Bulletproof CTA button (table-wrapped anchor — survives Outlook). */
-export function button(label: string, href: string, opts?: { color?: string }) {
-  const bg = opts?.color ?? brand.indigo;
-  return `
-  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0">
-    <tr><td align="center" bgcolor="${bg}" style="border-radius:9999px">
-      <a href="${href}" target="_blank"
-         style="display:inline-block;padding:14px 32px;font-family:${FONT};font-size:15px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:9999px">
-        ${esc(label)}
-      </a>
-    </td></tr>
-  </table>`;
+/** The email's one action: a plain bold link on its own line. `href` is ours, never user input. */
+export function button(label: string, href: string) {
+  return `<p style="margin:0 0 16px;font-family:${FONT};font-size:15px;line-height:1.6"><a href="${href}" style="color:${brand.indigo};font-weight:700">${esc(label)}</a></p>`;
 }
 
-/** A label/value row for the summary table. `strong` and `accent` style the value. */
+/** A label/value row for the summary table. Both sides are plain text and escaped here. */
 export function row(label: string, value: string, opts?: { strong?: boolean; color?: string }) {
   const color = opts?.color ?? brand.ink;
   const weight = opts?.strong ? "700" : "400";
   return `
   <tr>
     <td style="padding:9px 0;font-family:${FONT};font-size:14px;color:${brand.muted}">${esc(label)}</td>
-    <td align="right" style="padding:9px 0;font-family:${FONT};font-size:14px;font-weight:${weight};color:${color}">${value}</td>
+    <td align="right" style="padding:9px 0;font-family:${FONT};font-size:14px;font-weight:${weight};color:${color}">${esc(value)}</td>
   </tr>`;
 }
 
@@ -93,24 +80,17 @@ export function summary(rows: string) {
   </table>`;
 }
 
-/** Tinted callout box (tracking number, refund note, etc.). */
-export function panel(html: string, opts?: { bg?: string; border?: string }) {
-  const bg = opts?.bg ?? brand.indigoSoft;
-  const border = opts?.border ?? "transparent";
-  return `
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:16px 0">
-    <tr><td bgcolor="${bg}" style="padding:16px 20px;border-radius:12px;border:1px solid ${border};font-family:${FONT};font-size:14px;color:${brand.ink};line-height:1.6">
-      ${html}
-    </td></tr>
-  </table>`;
+/** A set-apart block (address, tracking number, return note): a left rule, no box. */
+export function panel(html: string) {
+  return `<div style="margin:16px 0;padding:2px 0 2px 14px;border-left:3px solid ${brand.line};font-family:${FONT};font-size:14px;color:${brand.ink};line-height:1.6">${html}</div>`;
 }
 
 export function heading(text: string) {
-  return `<h1 style="margin:0 0 12px;font-family:${FONT};font-size:22px;font-weight:700;color:${brand.ink};line-height:1.3">${esc(text)}</h1>`;
+  return `<h1 style="margin:0 0 12px;font-family:${FONT};font-size:20px;font-weight:700;color:${brand.ink};line-height:1.3">${esc(text)}</h1>`;
 }
 
 export function paragraph(html: string) {
-  return `<p style="margin:0 0 16px;font-family:${FONT};font-size:15px;color:${brand.muted};line-height:1.65">${html}</p>`;
+  return `<p style="margin:0 0 16px;font-family:${FONT};font-size:15px;color:${brand.ink};line-height:1.6">${html}</p>`;
 }
 
 export function mono(text: string) {
@@ -120,7 +100,7 @@ export function mono(text: string) {
 /**
  * A message that looks written by a person: no header bar, logo, buttons or
  * footer links. For one-to-one notes the reader should see in Gmail's Primary
- * tab; the branded shell() reads as a newsletter.
+ * tab, with no wordmark or footer at all.
  */
 export function plainEmail(bodyHtml: string) {
   return `<!doctype html><html><body style="margin:0;padding:16px"><div style="font-family:${FONT};font-size:15px;color:${brand.ink};line-height:1.6;max-width:600px">${bodyHtml}</div></body></html>`;
@@ -128,89 +108,70 @@ export function plainEmail(bodyHtml: string) {
 
 /* ---------- shell ---------- */
 
-const footerLinks = [
-  ["Track order", "/track"],
-  ["Shipping", "/shipping"],
-  ["Returns", "/refunds"],
-  ["Contact", "/contact"],
-];
-
 /**
- * Wrap body HTML in the branded shell. `preheader` is the hidden inbox-preview
- * line. `accent` swaps the header bar colour (e.g. pink for delight moments).
- * `team` marks an email to the Evherfit team (alerts, leads, admin access):
- * its footer drops the customer links and the "you placed an order" line.
+ * Wrap body HTML in the letter layout. `team` marks an email to the Evherfit
+ * team (alerts, admin access): its footer drops the customer support line.
  */
-export function shell(
-  bodyHtml: string,
-  opts: { preheader: string; headerBar?: string; team?: boolean }
-) {
-  const bar = opts.headerBar ?? brand.indigo;
+export function shell(bodyHtml: string, opts?: { team?: boolean }) {
   // Sync read: shell() is a pure string builder called from deep inside the
   // templates, and every send path awaits getSettings() before rendering, so
   // the snapshot is warm. Cold (first render in a fresh process) falls back to
-  // the env value — the behaviour before settings existed.
+  // the env value.
   const support = peekSettings().support_email;
+  const footer = opts?.team
+    ? "Sent to the Evherfit team by the store admin."
+    : `Questions? Just reply to this email${
+        support ? ` or write to <a href="mailto:${support}" style="color:${brand.muted}">${support}</a>` : ""
+      }.<br>Evherfit, India`;
 
   return `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="x-apple-disable-message-reformatting">
 <title>EVHERFIT</title>
 </head>
-<body style="margin:0;padding:0;background:${brand.page};-webkit-text-size-adjust:100%">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:${brand.page}">
-    ${esc(opts.preheader)}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
-  </div>
-
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:${brand.page}">
-    <tr><td align="center" style="padding:32px 16px">
-
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
-             style="width:600px;max-width:100%;background:${brand.card};border-radius:18px;overflow:hidden;border:1px solid ${brand.line}">
-
-        <!-- header -->
-        <tr><td bgcolor="${bar}" style="padding:32px 40px;text-align:center">
-          <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:28px;letter-spacing:1px;color:#ffffff">EVHERFIT</div>
-          <div style="margin-top:6px;font-family:${FONT};font-size:11px;letter-spacing:4px;color:#c7cbed;text-transform:uppercase">Be the woman</div>
-        </td></tr>
-
-        <!-- body -->
-        <tr><td style="padding:36px 40px">
+<body style="margin:0;padding:0;background:#ffffff;-webkit-text-size-adjust:100%">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr><td style="padding:24px 16px">
+      <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:560px;max-width:100%">
+        <tr><td style="padding-bottom:20px;font-family:${FONT};font-size:15px;font-weight:700;letter-spacing:2px;color:${brand.indigo}">EVHERFIT</td></tr>
+        <tr><td>
           ${bodyHtml}
         </td></tr>
-
-        <!-- footer -->
-        <tr><td style="padding:28px 40px;background:${brand.page};border-top:1px solid ${brand.line}">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-            ${
-              opts.team
-                ? ""
-                : `<tr><td style="padding-bottom:14px">
-              ${footerLinks
-                .map(
-                  ([label, path]) =>
-                    `<a href="${siteUrl(path)}" target="_blank" style="font-family:${FONT};font-size:13px;color:${brand.indigo};text-decoration:none;margin-right:18px">${label}</a>`
-                )
-                .join("")}
-            </td></tr>`
-            }
-            <tr><td style="font-family:${FONT};font-size:12px;color:${brand.muted};line-height:1.6">
-              ${
-                opts.team
-                  ? `Evherfit · India · You're receiving this because you're on the Evherfit team.<br>`
-                  : `Questions? Email <a href="mailto:${support}" style="color:${brand.indigo}">${support}</a>.<br>
-              Evherfit · India · You're receiving this because you placed an order with us.<br>`
-              }
-              © ${new Date().getFullYear()} Evherfit. All rights reserved.
-            </td></tr>
-          </table>
+        <tr><td style="padding-top:16px;border-top:1px solid ${brand.line};font-family:${FONT};font-size:12px;color:${brand.muted};line-height:1.6">
+          ${footer}
         </td></tr>
-
       </table>
-
     </td></tr>
   </table>
 </body></html>`;
+}
+
+/* ---------- plain-text part ---------- */
+
+const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", nbsp: " ", middot: "·", zwnj: "" };
+
+/**
+ * The text/plain alternative of an HTML email. Every message is sent with one:
+ * HTML-only mail is a bulk-mail signal to Gmail's tabs and to spam filters.
+ * Links become "label: url" so they still work.
+ */
+export function toText(html: string) {
+  return html
+    .replace(/<(head|style)[\s\S]*?<\/\1>/gi, "")
+    .replace(/<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href: string, inner: string) => {
+      const label = inner.replace(/<[^>]+>/g, "").trim();
+      const url = href.replace(/^mailto:/, "");
+      return !label || label === url ? url : `${label}: ${url}`;
+    })
+    .replace(/<\/td>\s*<td[^>]*>/gi, ": ")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|h1|div|tr|li|ul|table)>/gi, "\n\n")
+    .replace(/<\/td>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(\w+);/g, (whole, name: string) => ENTITIES[name] ?? whole)
+    .replace(/[ \t]+/g, " ")
+    .replace(/ ?\n ?/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }

@@ -15,6 +15,7 @@ import {
   refundInitiated,
   teammateWelcome,
 } from "./email/templates";
+import { toText } from "./email/render";
 
 /**
  * Transactional email. Sent through Resend (https://resend.com) when
@@ -124,8 +125,9 @@ export function brevoPayload(m: Message) {
   };
 }
 
-/** Hands one message to whichever provider is configured. */
-async function deliver(m: Message): Promise<PostResult> {
+/** Hands one message to whichever provider is configured, always with a plain-text part beside the HTML. */
+async function deliver(message: Message): Promise<PostResult> {
+  const m = { ...message, text: message.text || toText(message.html) };
   const resendKey = process.env.RESEND_API_KEY;
   if (resendKey) return post("https://api.resend.com/emails", { authorization: `Bearer ${resendKey}` }, resendPayload(m));
   return brevoPost("/smtp/email", brevoPayload(m));

@@ -19,7 +19,7 @@ import {
   summary,
 } from "./render";
 
-// Words, not emoji: an emoji-led subject is one of the signals Gmail uses to file mail under Promotions.
+// Words, not emoji, in every subject: an emoji subject is one of the signals Gmail uses to file mail under Promotions.
 const RATING_TAG: Record<LeadTemperature, string> = { hot: "Hot lead", warm: "Warm lead", cold: "Cold lead" };
 
 /**
@@ -33,10 +33,15 @@ export interface Email {
   text?: string;
 }
 
+// Everything in an order's customer block was typed into the public checkout
+// form, so it is escaped before it meets the markup.
 function shipTo(o: Order) {
   const c = o.customer;
-  return `${c.address}, ${c.city}, ${c.state}, ${c.pincode}`;
+  return esc(`${c.address}, ${c.city}, ${c.state}, ${c.pincode}`);
 }
+
+const name = (o: Order) => esc(o.customer.name);
+const item = (o: Order) => esc(o.item ?? "EVHERFIT Infinity Band");
 
 function orderSummary(o: Order) {
   const subtotal = o.amount + o.discount;
@@ -56,21 +61,20 @@ function orderSummary(o: Order) {
 
 export function orderConfirmation(o: Order): Email {
   return {
-    subject: "Your EVHERFIT order is confirmed 🎉",
+    subject: "Your EVHERFIT order is confirmed",
     html: shell(
       [
-        heading("Order confirmed. Be the woman."),
+        heading("Your order is confirmed"),
         paragraph(
-          `Hi ${o.customer.name}, thank you for your order! Your EVHERFIT Infinity Band pair is being prepared and ships within 24 hours. We'll email tracking the moment it's on the way.`
+          `Hi ${name(o)}, thank you for your order. Your ${item(o)} is being prepared and ships within 24 hours. We'll email tracking the moment it's on the way.`
         ),
         orderSummary(o),
         panel(
-          `<strong style="color:${brand.ink}">Shipping to</strong><br>${shipTo(o)}<br><br>
-           <strong style="color:${brand.ink}">Order ID</strong> ${mono(o.id)}`
+          `<strong>Shipping to</strong><br>${shipTo(o)}<br><br>
+           <strong>Order ID</strong> ${mono(o.id)}`
         ),
         button("Track your order", siteUrl("/track")),
-      ].join(""),
-      { preheader: `Order confirmed: ${o.item ?? "EVHERFIT Infinity Band"}, ${inr(o.amount)}.` }
+      ].join("")
     ),
   };
 }
@@ -79,44 +83,40 @@ export function orderShipped(o: Order): Email {
   const link = trackingUrl(o.courier, o.tracking);
   const via = o.courier ? ` via ${courierName(o.courier)}` : "";
   return {
-    subject: "Your EVHERFIT order is on the way 📦",
+    subject: "Your EVHERFIT order is on the way",
     html: shell(
       [
-        heading(`On its way${via}!`),
+        heading(`On its way${via}`),
         paragraph(
-          `Hi ${o.customer.name}, your ${o.item ?? "EVHERFIT Infinity Band"} just left our warehouse and is heading to you.`
+          `Hi ${name(o)}, your ${item(o)} just left our warehouse and is heading to you.`
         ),
         o.tracking
           ? panel(
-              `<strong style="color:${brand.ink}">Tracking number</strong><br>${mono(o.tracking)}${
+              `<strong>Tracking number</strong><br>${mono(o.tracking)}${
                 o.courier ? ` &middot; ${courierName(o.courier)}` : ""
               }`
             )
           : "",
         link ? button("Track your package", link) : button("Track your order", siteUrl("/track")),
-        paragraph(`Order ${mono(o.id)} · Shipping to ${o.customer.city}.`),
-      ].join(""),
-      { preheader: `Shipped${via}. Track your EVHERFIT order.` }
+        paragraph(`Order ${mono(o.id)} · Shipping to ${esc(o.customer.city)}.`),
+      ].join("")
     ),
   };
 }
 
 export function orderDelivered(o: Order): Email {
   return {
-    subject: "Delivered. Time to train 💪",
+    subject: "Your EVHERFIT order was delivered",
     html: shell(
       [
-        heading("Your Infinity Band has arrived."),
+        heading("Your order has arrived"),
         paragraph(
-          `Hi ${o.customer.name}, order ${mono(o.id)} was delivered. Strap in for your next walk, flow or lift. Strong is infinite.`
+          `Hi ${name(o)}, order ${mono(o.id)} was delivered. We hope you enjoy training with it.`
         ),
         panel(
-          `Not quite right? You have <strong style="color:${brand.ink}">7 days</strong> for a no-questions return, plus a 1-year warranty. Just reply to this email.`,
-          { bg: brand.pinkSoft }
+          `Not quite right? You have <strong>7 days</strong> for a no-questions return, plus a 1-year warranty. Just reply to this email.`
         ),
-        button("Shop accessories", siteUrl("/product")),
-      ].join(""),
-      { preheader: "Your EVHERFIT Infinity Band has been delivered." }
+      ].join("")
     ),
   };
 }
@@ -128,30 +128,27 @@ export function refundInitiated(o: Order, amount: number): Email {
       [
         heading("Refund initiated"),
         paragraph(
-          `Hi ${o.customer.name}, we've initiated a refund for order ${mono(o.id)}. It typically reaches your account in 5–7 working days.`
+          `Hi ${name(o)}, we've initiated a refund for order ${mono(o.id)}. It typically reaches your account in 5–7 working days.`
         ),
         summary(row("Refund amount", inr(amount), { strong: true, color: brand.indigo })),
         paragraph(`If you don't see it after a week, reply to this email and we'll chase it for you.`),
-      ].join(""),
-      { preheader: `Refund of ${inr(amount)} initiated for order ${o.id}.` }
+      ].join("")
     ),
   };
 }
 
 export function paymentFailed(o: Order): Email {
   return {
-    subject: "Your EVHERFIT order didn't go through. Finish it here",
+    subject: "Your EVHERFIT payment didn't go through",
     html: shell(
       [
-        heading("Almost there. Let's complete your order"),
+        heading("Your payment didn't go through"),
         paragraph(
-          `Hi ${o.customer.name}, your payment for the ${o.item ?? "EVHERFIT Infinity Band"} didn't complete, so the order wasn't placed. No money was charged, and if your bank shows a hold, it's released automatically within 5–7 days.`
+          `Hi ${name(o)}, your payment for the ${item(o)} didn't complete, so the order wasn't placed. No money was charged, and if your bank shows a hold, it's released automatically within 5–7 days.`
         ),
-        paragraph(`Ready to try again? It only takes a minute.`),
-        button("Complete your order", siteUrl("/product")),
+        button("Try the payment again", siteUrl("/product")),
         paragraph(`Hit a snag? Just reply to this email and we'll help you check out.`),
-      ].join(""),
-      { preheader: "Your payment didn't complete. Finish your EVHERFIT order." }
+      ].join("")
     ),
   };
 }
@@ -175,18 +172,18 @@ export function newOrderAdmin(o: Order): Email {
             row("Total", inr(o.amount), { strong: true, color: brand.indigo }),
           ].join("")
         ),
-        panel(`<strong style="color:${brand.ink}">Ship to</strong><br>${shipTo(o)}<br><br>
+        panel(`<strong>Ship to</strong><br>${shipTo(o)}<br><br>
           Order ${mono(o.id)}<br>Payment ${mono(o.paymentId ?? "—")}`),
         button("Open in admin panel", adminUrl(`/orders/${o.id}`)),
       ].join(""),
-      { preheader: `${c.name} ordered ${o.item ?? "an Infinity Band"} — ${inr(o.amount)}.`, team: true }
+      { team: true }
     ),
   };
 }
 
 export function lowStockAdmin(items: { weight: string; sku: string; stock: number }[]): Email {
   return {
-    subject: `⚠️ Low stock — ${items.map((i) => i.weight).join(", ")}`,
+    subject: `Low stock: ${items.map((i) => i.weight).join(", ")}`,
     html: shell(
       [
         heading("Low stock alert"),
@@ -203,7 +200,7 @@ export function lowStockAdmin(items: { weight: string; sku: string; stock: numbe
         ),
         button("Manage products", adminUrl("/products")),
       ].join(""),
-      { preheader: `Low stock: ${items.map((i) => `${i.weight} (${i.stock})`).join(", ")}.`, headerBar: brand.indigoDeep, team: true }
+      { team: true }
     ),
   };
 }
@@ -215,14 +212,14 @@ export function passwordReset(input: { name: string; resetUrl: string }): Email 
       [
         heading("Reset your password"),
         paragraph(
-          `Hi ${input.name.split(" ")[0]}, we received a request to reset the password on your EVHERFIT admin account. Click below to choose a new one — the link is valid for 1 hour.`
+          `Hi ${esc(input.name.split(" ")[0])}, we received a request to reset the password on your EVHERFIT admin account. Click below to choose a new one — the link is valid for 1 hour.`
         ),
         button("Reset my password", input.resetUrl),
         paragraph(
           `If you didn't request this, you can safely ignore this email — your password won't change until you open the link and set a new one.`
         ),
       ].join(""),
-      { preheader: "Reset your EVHERFIT admin password (link valid for 1 hour).", headerBar: brand.indigoDeep, team: true }
+      { team: true }
     ),
   };
 }
@@ -234,13 +231,13 @@ export function teammateWelcome(input: { name: string; email: string; role: stri
       [
         heading(`Welcome to the team, ${input.name.split(" ")[0]}`),
         paragraph(
-          `You've been added as <strong style="color:${brand.ink}">${input.role}</strong> on the EVHERFIT store admin. Sign in with this email — the owner will share your password separately.`
+          `You've been added as <strong>${esc(input.role)}</strong> on the EVHERFIT store admin. Sign in with this email — the owner will share your password separately.`
         ),
-        panel(`<strong style="color:${brand.ink}">Your sign-in email</strong><br>${mono(input.email)}`),
+        panel(`<strong>Your sign-in email</strong><br>${mono(input.email)}`),
         button("Go to admin sign-in", adminUrl("/login")),
         paragraph(`The first time you sign in, you'll be asked to choose your own password before the admin opens.`),
       ].join(""),
-      { preheader: "You've been given access to the EVHERFIT store admin.", headerBar: brand.indigoDeep, team: true }
+      { team: true }
     ),
   };
 }
