@@ -268,6 +268,11 @@ body {
   --muted: #dadada;
 }
 
+/* The 1-to-1 page has no storefront navbar (see SiteHeader). */
+body:has(.one-to-one) [data-site-header] {
+  display: none;
+}
+
 .shimmer-button {
   position: relative;
   z-index: 1;
