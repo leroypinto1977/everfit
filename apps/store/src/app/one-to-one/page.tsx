@@ -182,20 +182,10 @@ export default function OneToOnePage() {
       <section className="px-5 py-16">
         <div className="mx-auto max-w-6xl">
           <Heading>{stories.heading}</Heading>
-          <div className="mt-12 grid items-center gap-10 lg:grid-cols-2">
-            <div className="grid gap-5 sm:grid-cols-2">
-              {stories.screenshots.map((shot) => (
-                <a
-                  key={shot.src}
-                  href={shot.src}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mx-auto block w-full max-w-xs overflow-hidden rounded-2xl border-2 border-cyan/60 shadow-lg transition hover:border-cyan"
-                >
-                  <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} className="w-full" />
-                </a>
-              ))}
-            </div>
+          <div className="mt-12">
+            <Gallery images={stories.screenshots} alt="Client WhatsApp messages" variant="screenshot" />
+          </div>
+          <div className="mx-auto mt-12 max-w-3xl">
             <div className="rounded-xl bg-card p-7 sm:p-9">
               <h3 className="text-balance text-center text-2xl font-extrabold leading-tight sm:text-3xl">
                 <Accent>{stories.resultsHeading}</Accent>
