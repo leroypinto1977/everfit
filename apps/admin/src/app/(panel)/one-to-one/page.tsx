@@ -85,7 +85,7 @@ export default async function OneToOnePage({
       <div>
         <h1 className="font-display text-3xl font-bold italic">1-to-1</h1>
         <p className="mt-1 text-sm text-[#6b7194]">
-          Applications from 1-to-1.evherfit.com — the reference on each lead matches the one in their
+          Applications from 100transform.evherfit.com — the reference on each lead matches the one in their
           WhatsApp message
         </p>
       </div>

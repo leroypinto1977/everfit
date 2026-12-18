@@ -46,7 +46,7 @@ export const PROGRAMS: Program[] = [
       "Visible results in the first month",
     ],
     cta: "Book a discovery call",
-    href: "https://1-to-1.evherfit.com/",
+    href: "https://100transform.evherfit.com/",
     tone: "accent",
   },
 ];
