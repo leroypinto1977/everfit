@@ -42,9 +42,25 @@ const Arrow = ({ dir }: { dir: "left" | "right" }) => (
 );
 
 /** Horizontal snap carousel: arrows on desktop, swipe on touch, click-drag with a mouse. */
-export function Gallery({ images, alt }: { images: string[]; alt: string }) {
+type Slide = string | { src: string; alt: string };
+
+/**
+ * Snap carousel with arrows and mouse drag. "photo" shows square tiles, four
+ * across; "screenshot" shows tall phone screenshots, three across, each
+ * opening full size so the text can be read.
+ */
+export function Gallery({
+  images,
+  alt,
+  variant = "photo",
+}: {
+  images: Slide[];
+  alt: string;
+  variant?: "photo" | "screenshot";
+}) {
   const track = useRef<HTMLUListElement>(null);
-  const drag = useRef<{ x: number; left: number } | null>(null);
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const dragged = useRef(false);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
 
@@ -71,14 +87,18 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
 
   const onDown = (e: React.PointerEvent<HTMLUListElement>) => {
     if (e.button !== 0 || e.pointerType !== "mouse") return; // touch already scrolls natively
-    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft };
+    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft, moved: false };
     e.currentTarget.setPointerCapture(e.pointerId);
   };
   const onMove = (e: React.PointerEvent<HTMLUListElement>) => {
-    if (drag.current) e.currentTarget.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
+    if (!drag.current) return;
+    const dx = e.clientX - drag.current.x;
+    if (Math.abs(dx) > 5) drag.current.moved = true;
+    e.currentTarget.scrollLeft = drag.current.left - dx;
   };
   const onUp = (e: React.PointerEvent<HTMLUListElement>) => {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
+    dragged.current = drag.current?.moved ?? false;
     drag.current = null;
   };
 
@@ -97,26 +117,51 @@ export function Gallery({ images, alt }: { images: string[]; alt: string }) {
         onPointerMove={onMove}
         onPointerUp={onUp}
         onPointerCancel={onUp}
+        onClickCapture={(e) => {
+          // A mouse drag ends in a click; don't let it open the screenshot.
+          if (dragged.current) e.preventDefault();
+          dragged.current = false;
+        }}
         tabIndex={0}
         aria-label={alt}
         className="gallery-track flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan"
       >
-        {images.map((src) => (
-          <li
-            key={src}
-            className="shrink-0 basis-full snap-start sm:basis-[calc((100%-2.5rem)/3)] lg:basis-[calc((100%-3.75rem)/4)]"
-          >
-            <Image
-              src={src}
-              alt={alt}
-              width={800}
-              height={800}
-              loading="lazy"
-              draggable={false}
-              className="aspect-square w-full select-none rounded-[5px] bg-card object-contain"
-            />
-          </li>
-        ))}
+        {images.map((slide) => {
+          const { src, alt: label } = typeof slide === "string" ? { src: slide, alt } : slide;
+          return variant === "screenshot" ? (
+            <li
+              key={src}
+              className="shrink-0 basis-[85%] snap-start sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
+            >
+              <a href={src} target="_blank" rel="noopener noreferrer" draggable={false} className="block">
+                <Image
+                  src={src}
+                  alt={label}
+                  width={728}
+                  height={1294}
+                  loading="lazy"
+                  draggable={false}
+                  className="aspect-[9/16] w-full select-none rounded-2xl border-2 border-cyan/60 bg-card object-contain transition hover:border-cyan"
+                />
+              </a>
+            </li>
+          ) : (
+            <li
+              key={src}
+              className="shrink-0 basis-full snap-start sm:basis-[calc((100%-2.5rem)/3)] lg:basis-[calc((100%-3.75rem)/4)]"
+            >
+              <Image
+                src={src}
+                alt={label}
+                width={800}
+                height={800}
+                loading="lazy"
+                draggable={false}
+                className="aspect-square w-full select-none rounded-[5px] bg-card object-contain"
+              />
+            </li>
+          );
+        })}
       </ul>
       <button type="button" onClick={() => page(1)} disabled={atEnd} aria-label="Next" className={`${btn} -right-3 lg:-right-5`}>
         <Arrow dir="right" />

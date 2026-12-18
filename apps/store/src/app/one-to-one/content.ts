@@ -92,10 +92,19 @@ export const beforeAfter = {
 /** Real WhatsApp messages from clients, shown alongside the results they describe. */
 export const stories = {
   heading: "Stories ~of Success~",
+  // Client WhatsApp messages, phone numbers blanked. Strongest results first.
   screenshots: [
-    { src: `${IMG}/story-1.webp`, width: 738, height: 1599, alt: "WhatsApp message from a client thanking the trainer, dietician and team after completing three months" },
-    { src: `${IMG}/story-2.webp`, width: 728, height: 1600, alt: "WhatsApp messages from a client grateful for her 12-week journey with the EVHERFIT team" },
-  ],
+    "a client who went from 71.5 kg to 66.2 kg and gained flexibility and confidence in 12 weeks",
+    "a client who lost 5 kg in her 12-week journey and thanks her dietitian, trainer and managers",
+    "a client who lost nearly 4 kg and learned how to maintain her weight",
+    "a client thanking the trainer, dietician and team after completing three months",
+    "a client grateful for her 12-week journey with the EVHERFIT team",
+    "a client calling her 12 weeks amazing and life changing",
+    "a client leaving her journey stronger, healthier and forever grateful",
+    "a client who became more disciplined and consistent in fitness and lifestyle",
+    "a client who learned to understand her body and push her boundaries",
+    "a client thanking her trainer for outstanding motivation and support",
+  ].map((about, i) => ({ src: `${IMG}/story-${i + 1}.webp`, alt: `WhatsApp message from ${about}` })),
   resultsHeading: "The Life-Changing ~Results You Can Expect~",
   results: [
     "Lose up to 10kg in 90 days (visible body transformation)",
