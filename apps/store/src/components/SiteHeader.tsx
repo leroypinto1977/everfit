@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 
 // Pages with their own header / no storefront chrome.
-const HIDE = ["/checkout", "/success"];
+const HIDE = ["/checkout", "/success", "/one-to-one"];
 
 /**
  * Renders the persistent storefront navbar. Lives in the layout (inside the
