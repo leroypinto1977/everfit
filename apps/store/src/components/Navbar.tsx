@@ -125,6 +125,7 @@ export default function Navbar() {
     // CSS entrance, not Motion: the header is above the fold on every page, and
     // a Motion `initial` left the logo and nav invisible until hydration.
     <header
+      data-site-header
       className={`anim-drop fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
           ? "bg-card border-b border-line shadow-[0_1px_24px_rgba(43,51,125,0.06)]"

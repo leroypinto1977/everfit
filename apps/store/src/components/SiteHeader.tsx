@@ -3,8 +3,10 @@
 import { usePathname } from "next/navigation";
 import Navbar from "./Navbar";
 
-// Pages with their own header / no storefront chrome.
-const HIDE = ["/checkout", "/success", "/one-to-one"];
+// Pages with their own header / no storefront chrome. The 1-to-1 page hides it in
+// CSS instead (globals.css): on 100transform.evherfit.com the browser path is "/",
+// so a path check would differ between server and client.
+const HIDE = ["/checkout", "/success"];
 
 /**
  * Renders the persistent storefront navbar. Lives in the layout (inside the

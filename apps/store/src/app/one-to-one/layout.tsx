@@ -8,7 +8,9 @@ export const metadata: Metadata = {
   title: { absolute: "One To One — EVHERFIT" },
   description:
     "EVHERFIT One-to-One: a fully personalised 90-day program led by Manjula Narayanan. Lose 10 kg in 90 days at home — no supplements, no gym needed.",
-  alternates: { canonical: "/one-to-one" },
+  // Served at 100transform.evherfit.com (deploy/hostinger/100transform).
+  alternates: { canonical: "https://100transform.evherfit.com/" },
+  openGraph: { url: "https://100transform.evherfit.com/" },
 };
 
 export default function OneToOneLayout({ children }: { children: React.ReactNode }) {
