@@ -268,6 +268,12 @@ body {
   --muted: #dadada;
 }
 
+/* On 100transform.evherfit.com the page is a rewrite of "/", so SiteHeader's
+   path check sees "/" and would show the store navbar. Hide it by content. */
+body:has(.one-to-one) [data-site-header] {
+  display: none;
+}
+
 .shimmer-button {
   position: relative;
   z-index: 1;
