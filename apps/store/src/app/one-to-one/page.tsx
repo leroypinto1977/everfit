@@ -3,7 +3,8 @@ import Reveal from "@/components/Reveal";
 import SplitText from "@/components/SplitText";
 import { InfinityMark } from "@everfit/core/components/Logo";
 import LeadForm, { BookCall } from "./LeadForm";
-import { Gallery, Icon, Video } from "./Widgets";
+import { TeamArt } from "./TeamArt";
+import { Gallery, Video, VideoTestimonial } from "./Widgets";
 import {
   CTA,
   MARQUEE,
@@ -17,6 +18,7 @@ import {
   startNow,
   stories,
   supportTeam,
+  videos,
 } from "./content";
 
 /*
@@ -346,12 +348,15 @@ export default function TransformPage() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {supportTeam.members.map((m, i) => (
               <Reveal key={m.title} delay={i * 0.1}>
-                <div className="group h-full rounded-[2rem] border border-line bg-card p-7 shadow-[0_2px_24px_rgba(43,51,125,0.06)] transition duration-300 hover:-translate-y-1 hover:border-brand/30">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                    <Icon name={m.icon} className="h-7 w-7" />
-                  </span>
-                  <h3 className="mt-6 font-display text-xl font-bold text-brand">{m.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted">{m.body}</p>
+                <div className="group h-full overflow-hidden rounded-[2rem] border border-line bg-card p-3 shadow-[0_2px_24px_rgba(43,51,125,0.06)] transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_60px_rgba(43,51,125,0.14)]">
+                  <div className="relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-brand-soft to-accent-soft/70 px-4 pb-2 pt-6">
+                    <span className="absolute left-4 top-4 font-display text-sm font-bold text-brand/40">0{i + 1}</span>
+                    <TeamArt name={m.art} className="mx-auto w-full max-w-[240px] transition duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="px-4 pb-5 pt-6">
+                    <h3 className="font-display text-xl font-bold text-brand">{m.title}</h3>
+                    <p className="mt-2 leading-relaxed text-muted">{m.body}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -368,6 +373,18 @@ export default function TransformPage() {
           <Gallery images={stories.screenshots} alt="Client WhatsApp messages" variant="screenshot" reverse />
         </Reveal>
         <div className="mx-auto max-w-7xl px-6">
+          <div className="mt-20">
+            <SectionHead eyebrow={videos.eyebrow} heading={videos.heading} accent={videos.headingAccent} />
+          </div>
+          <ul className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0">
+            {videos.items.map((v, i) => (
+              <li key={v.id} className="shrink-0 basis-[62%] snap-start sm:basis-[38%] lg:basis-auto">
+                <Reveal delay={i * 0.08}>
+                  <VideoTestimonial id={v.id} poster={v.poster} n={i + 1} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
           <Reveal className="mt-14">
             <div className="rounded-[2rem] border border-line bg-card p-8 shadow-[0_2px_24px_rgba(43,51,125,0.06)] sm:p-11">
               <h3 className="text-balance font-display text-3xl font-bold leading-tight tracking-tight text-brand sm:text-4xl">
