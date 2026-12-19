@@ -105,3 +105,57 @@ export function TeamArt({ name, className }: { name: TeamArtName; className?: st
     </svg>
   );
 }
+
+/** Line icons for the five rules (24×24, stroke = currentColor). */
+const RULE_ICONS = {
+  // plate with fork and knife
+  fuel: (
+    <>
+      <circle cx="12" cy="12" r="6" />
+      <circle cx="12" cy="12" r="2.5" />
+      <path d="M2.5 4v5a1.5 1.5 0 0 0 3 0V4M4 9v11M21.5 4c-1.7 0-2.5 2-2.5 5h2.5v11" />
+    </>
+  ),
+  // dumbbell
+  strength: <path d="M3 9v6M6 6.5v11M18 6.5v11M21 9v6M6 12h12" />,
+  // two footprints
+  move: (
+    <>
+      <path d="M8 3c2 0 3 2.2 3 5s-1 4-3 4-3-1.2-3-4 1-5 3-5zM5.5 14.5h5l-.5 3a2 2 0 0 1-4 0z" />
+      <path d="M16 7c2 0 3 2.2 3 5s-1 4-3 4-3-1.2-3-4 1-5 3-5zM13.5 18.5h5l-.5 1.5a2 2 0 0 1-4 0z" />
+    </>
+  ),
+  // water drop
+  hydrate: (
+    <>
+      <path d="M12 2.5S5.5 9.6 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.5 12 2.5z" />
+      <path d="M9 15a3 3 0 0 0 3 3" />
+    </>
+  ),
+  // crescent moon and star
+  recover: (
+    <>
+      <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" />
+      <path d="M17 3v4M15 5h4" />
+    </>
+  ),
+};
+
+export type RuleIconName = keyof typeof RULE_ICONS;
+
+export function RuleIcon({ name, className }: { name: RuleIconName; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {RULE_ICONS[name]}
+    </svg>
+  );
+}

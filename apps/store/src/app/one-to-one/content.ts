@@ -1,21 +1,23 @@
 /**
- * Copy for 100Transform, EVHERFIT's 100-day transformation program, served at
- * 100transform.evherfit.com. Started from the old 1-to-1.evherfit.com copy and
- * the owner's reviews (Dec 2026). Text between ~tildes~ renders in the brand
- * accent. Only claims the owner has made are used — keep it that way.
+ * Copy for the 100Transform Challenge, EVHERFIT's 100-day one-to-one program,
+ * served at 100transform.evherfit.com. Follows the client's brand concept
+ * ("100 Days. 5 Rules. 1 Stronger You.", Dec 2026): the challenge is the
+ * product, one-to-one coaching is how it is delivered. Only claims the owner
+ * has made are used — keep it that way.
  */
 
 const IMG = "/one-to-one";
 
 export const PROGRAM = "100Transform";
-export const CTA = "Book your discovery call";
+export const CTA = "Apply for 100Transform";
 export const SCARCITY = "Manjula takes on only 35 women every month for 100Transform.";
+export const PRICE = { amount: "₹35,400", perDay: "₹354" };
 
 export const hero = {
-  eyebrow: "100 days · 4 experts · 1\u00a0woman:\u00a0you",
-  heading: "Lose 10 kg in 100\u00a0days.",
-  headingAccent: "At home.",
-  sub: "100Transform is a new kind of program from EVHERFIT: a whole team, led by Manjula, working on one woman for 100 days. Built for women who have tried everything. No supplements. No gym.",
+  eyebrow: "The 100Transform Challenge",
+  heading: "100 Days. 5 Rules.",
+  headingAccent: "1\u00a0Stronger\u00a0You.",
+  sub: "Not just a fitness program. A commitment to yourself. 100 days of personalised one-to-one coaching from Manjula and her team, to build a stronger body, lasting discipline and healthier habits. At home. No supplements.",
   videoId: "kRimtJXYBKY",
   videoPoster: `${IMG}/video-poster.webp`,
   proof: [
@@ -26,61 +28,21 @@ export const hero = {
 };
 
 export const MARQUEE = [
-  "100 days · 4 experts · 1 you",
-  "100 days to a new you",
-  "Lose 10 kg at home",
-  "No supplements",
-  "No gym needed",
-  "Daily accountability",
-  "Led by Manjula",
+  "100 days · 5 rules · 1 stronger you",
+  "Fuel with intention",
+  "Build your strength",
+  "Move every day",
+  "Stay hydrated",
+  "Recover and recharge",
   "Be the woman",
 ];
 
-/**
- * What 100Transform is and what sets it apart. Every row is something the
- * program already promises (this page, the form, the storefront) — keep it so.
- */
-export const about = {
-  eyebrow: "What is 100Transform",
-  heading: "A whole team.",
-  headingAccent: "One woman. 100\u00a0days.",
-  body: "Most programs give a hundred women one plan. 100Transform turns that around: a team of four, led by Manjula, works on one woman, you, for 100 days, until the new habits are yours for good.",
-  formula: [
-    {
-      n: "100",
-      label: "days",
-      body: "Long enough to change your habits, not just the number on the scale. Short enough to stay focused from day one.",
-    },
-    {
-      n: "4",
-      label: "experts",
-      body: "A certified trainer, a clinical nutritionist, an accountability partner and a client care manager, with Manjula leading them.",
-    },
-    {
-      n: "1",
-      label: "woman: you",
-      body: "Every workout, every meal plan and every check-in is built around your body, your health and your day.",
-    },
-  ],
-  compareHeading: "Not a diet. Not a group class.",
-  them: "Most programs",
-  us: "100Transform",
-  rows: [
-    { topic: "Your plan", them: "One plan for everyone", us: "Workouts and diet built for your body and lifestyle" },
-    { topic: "Who guides you", them: "An app, a PDF or a crowded class", us: "Manjula, a certified trainer, a clinical nutritionist and an accountability partner" },
-    { topic: "Women’s health", them: "PCOS, thyroid and joint pain rarely considered", us: "Planned around PCOS, thyroid, post-pregnancy weight and joint pain" },
-    { topic: "Where", them: "A gym membership", us: "At home, around your day" },
-    { topic: "What it takes", them: "Supplements and crash diets", us: "No supplements. Real food, real habits" },
-    { topic: "Staying on track", them: "You’re on your own after week two", us: "A daily check-in, every day for 100 days" },
-    { topic: "After it ends", them: "The weight comes back", us: "Habits that keep the weight off" },
-  ],
-};
-
-/** Who it's for — drawn from the application form's own answers. */
-export const forWhom = {
-  eyebrow: "Who it’s for",
-  heading: "Made for the woman",
-  headingAccent: "who puts everyone else first.",
+/** The problem the challenge solves, and who it is for — from the application form's own answers. */
+export const problem = {
+  eyebrow: "The problem",
+  heading: "You already know what to do.",
+  headingAccent: "Doing it for 100 days is the hard part.",
+  body: "Most women don’t need another diet chart or workout plan. They need someone to keep them going when work, home and family take over, and a plan built for their body, not everyone’s.",
   yesTitle: "100Transform is for you if…",
   yes: [
     "You’ve tried diets and workouts before, but the weight keeps coming back",
@@ -93,50 +55,90 @@ export const forWhom = {
   noTitle: "It’s not for you if…",
   no: [
     "You want a quick crash diet, a pill or a supplement",
-    "You aren’t ready to give yourself 100 days",
+    "You aren’t ready to commit to yourself for 100 days",
     "You’d rather train in a live group. Our 4-Week Challenge is made for that",
   ],
   groupHref: "https://4week.evherfit.com/",
 };
 
-export const guarantees = {
-  eyebrow: "Your success begins with action",
-  heading: "3 transformations,",
-  headingAccent: "guaranteed.",
-  items: [
-    { title: "A shift in your identity", body: "Fitness stops being something you chase and becomes part of who you are." },
-    { title: "Lose 10 kg in 100 days", body: "Organically, at home — no supplements, no gym needed." },
-    { title: "Free from lifestyle disease", body: "Habits that keep working long after your 100 days are done." },
+/** The core promise: three dimensions, and how it differs from ordinary fitness coaching. */
+export const promise = {
+  eyebrow: "The 100Transform promise",
+  heading: "We don’t just teach you how to get fit.",
+  headingAccent: "We coach you for 100 days to become a woman who knows how to stay fit.",
+  pillars: [
+    { title: "Stronger body", body: "Strength, fitness and physical progress you can see and feel." },
+    { title: "Disciplined mind", body: "Consistency, commitment and accountability, every single day." },
+    { title: "Healthier lifestyle", body: "Sustainable habits, and the independence to keep fit for life." },
+  ],
+  compareHeading: "Not another fitness package.",
+  them: "Fitness coaching",
+  us: "100Transform",
+  // The concept's intended difference, not claims about any named competitor.
+  rows: [
+    { them: "Diet charts", us: "A personalised transformation" },
+    { them: "Workout plans", us: "Daily accountability" },
+    { them: "Weight-loss targets", us: "Sustainable discipline" },
+    { them: "Trainer instructions", us: "Real lifestyle change" },
+    { them: "A program you follow", us: "A signature challenge you live" },
   ],
 };
 
-/** The program's arc, built only from what the program already promises. */
-export const journey = {
-  eyebrow: "How the 100 days work",
-  heading: "One plan. One coach.",
-  headingAccent: "One hundred days.",
-  steps: [
-    {
-      when: "Day 1",
-      title: "Your plan, built around you",
-      body: "Your client care manager onboards you, and your trainer and clinical nutritionist build a workout and diet plan for your body and lifestyle.",
-    },
-    {
-      when: "Every day",
-      title: "You never lose momentum",
-      body: "Daily check-ins with your accountability partner keep you consistent, focused and on track.",
-    },
-    {
-      when: "Day 30",
-      title: "Results you can see",
-      body: "Visible improvements in your health, energy and focus within the first month.",
-    },
-    {
-      when: "Day 100",
-      title: "A new you",
-      body: "Up to 10 kg lighter, organically, with habits that last a lifetime.",
-    },
+/** The five rules: the signature framework. Each is personalised by the coach. */
+export const rules = {
+  eyebrow: "The signature framework",
+  heading: "The five rules",
+  headingAccent: "of 100Transform.",
+  closing: "Five commitments. One hundred days. Each one set for your health, your body and your recovery.",
+  items: [
+    { icon: "fuel", title: "Fuel with intention", body: "Follow your customised nutrition plan, including a personal commitment to cutting added sugar." },
+    { icon: "strength", title: "Build your strength", body: "Complete your prescribed strength-training program, typically 3–4 times a week." },
+    { icon: "move", title: "Move every day", body: "Hit the daily step or movement target your coach sets for you." },
+    { icon: "hydrate", title: "Stay hydrated", body: "Meet the daily hydration goal recommended for you." },
+    { icon: "recover", title: "Recover and recharge", body: "Prioritise 7–8 hours of sleep and proper recovery." },
   ],
+} as const;
+
+/** The 100 days in four phases, ending as a 100Transform Finisher. */
+export const roadmap = {
+  eyebrow: "The 100-day roadmap",
+  heading: "Four phases.",
+  headingAccent: "One transformation.",
+  phases: [
+    { when: "Day 1–25", title: "Foundation", body: "Set your routines, understand what your body needs and build consistency." },
+    { when: "Day 26–50", title: "Momentum", body: "Build strength, refine your habits and keep showing up." },
+    { when: "Day 51–75", title: "Progression", body: "Review your progress and adapt your nutrition, training and recovery." },
+    { when: "Day 76–100", title: "Transformation", body: "Lock in your progress and build a lifestyle that lasts after the challenge." },
+  ],
+  finisher: "Day 100: you become a 100Transform Finisher. A milestone worth celebrating.",
+};
+
+/** What the ₹35,400 covers, and the commitment EVHERFIT makes in return. */
+export const investment = {
+  eyebrow: "What’s included",
+  heading: "Everything you need,",
+  headingAccent: "for all 100 days.",
+  includes: [
+    "Initial fitness and lifestyle assessment",
+    "100-day customised nutrition plan",
+    "Personalised strength-training program",
+    "Dedicated one-to-one transformation coach",
+    "Daily five-rule accountability tracker",
+    "Weekly progress review",
+    "Continuous nutrition and training adjustments",
+    "Transformation milestone assessments",
+    "Post-challenge maintenance roadmap",
+  ],
+  priceLabel: "The complete 100-day challenge",
+  guaranteeTitle: "The 100Transform Guarantee",
+  guarantee:
+    "100 days of personalised guidance, dedicated accountability, progress monitoring and continuous coaching. If we miss an agreed coaching session, we make it up at no extra cost.",
+};
+
+export const application = {
+  heading: "Ready to commit to yourself",
+  headingAccent: "for the next 100 days?",
+  body: "Your transformation begins with a conversation. Apply, and if 100Transform is the right fit, our team will call you to plan your 100 days.",
 };
 
 export const coach = {
@@ -166,12 +168,6 @@ export const supportTeam = {
     { art: "care", title: "Client Care Manager", body: "Smooth onboarding & support" },
   ],
 } as const;
-
-export const startNow = {
-  heading: "Start now.",
-  headingAccent: "Secure your 100Transform spot today.",
-  cta: "Book your call",
-};
 
 export const beforeAfter = {
   eyebrow: "Real women, real results",
@@ -226,8 +222,16 @@ export const videos = {
   eyebrow: "In their own voices",
   heading: "Hear it",
   headingAccent: "from them.",
-  items: ["fcVl1605Gn4", "X7hJbC6aXKU", "D-Khf_n-etM", "tE9RgIMX8Mc", "9Ycu_D8dZIk"].map((id) => ({
+  // Names as given by the owner, in this order.
+  items: [
+    ["fcVl1605Gn4", "Rashmi"],
+    ["X7hJbC6aXKU", "Madura"],
+    ["D-Khf_n-etM", "Chithra"],
+    ["tE9RgIMX8Mc", "Deepthi"],
+    ["9Ycu_D8dZIk", "Ramah"],
+  ].map(([id, name]) => ({
     id,
+    name,
     poster: `https://i.ytimg.com/vi/${id}/${id === "fcVl1605Gn4" ? "hqdefault" : "oardefault"}.jpg`,
   })),
 };
@@ -348,7 +352,7 @@ export const STEPS: Step[] = [
     title: "Your next",
     accent: "step",
     blurb:
-      "100Transform is a premium, fully personalised 100-day program led by Manjula, with your own certified trainer, clinical nutritionist, accountability partner and client care manager. The investment is ₹35,000–₹40,000 depending on your plan.",
+      "The 100Transform Challenge is a premium, fully personalised 100-day program led by Manjula, with your own one-to-one coach, clinical nutritionist and daily accountability. The investment is ₹35,400 for the complete 100 days.",
     fields: [
       {
         id: "afford",
