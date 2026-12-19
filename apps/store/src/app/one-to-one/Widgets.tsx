@@ -37,7 +37,7 @@ export function Video({ id, poster }: { id: string; poster: string }) {
 }
 
 /** A vertical client video: poster first, the YouTube player only once it's pressed. */
-export function VideoTestimonial({ id, poster, n }: { id: string; poster: string; n: number }) {
+export function VideoTestimonial({ id, poster, name }: { id: string; poster: string; name: string }) {
   const [playing, setPlaying] = useState(false);
   return (
     <div className="relative aspect-[9/16] overflow-hidden rounded-3xl bg-brand-deep shadow-[0_24px_60px_rgba(43,51,125,0.18)]">
@@ -45,7 +45,7 @@ export function VideoTestimonial({ id, poster, n }: { id: string; poster: string
         <iframe
           className="absolute inset-0 h-full w-full"
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
-          title={`100Transform client testimonial ${n}`}
+          title={`${name} on her 100Transform journey`}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
         />
@@ -53,7 +53,7 @@ export function VideoTestimonial({ id, poster, n }: { id: string; poster: string
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          aria-label={`Play client testimonial ${n}`}
+          aria-label={`Play ${name}’s story`}
           className="group absolute inset-0 h-full w-full"
         >
           <Image src={poster} alt="" fill sizes="(max-width: 640px) 70vw, 260px" className="object-cover transition duration-500 group-hover:scale-105" />
@@ -63,8 +63,9 @@ export function VideoTestimonial({ id, poster, n }: { id: string; poster: string
               <path d="M8 5v14l11-7z" />
             </svg>
           </span>
-          <span className="absolute bottom-4 left-4 rounded-full bg-white/15 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur">
-            Client story
+          <span className="absolute inset-x-4 bottom-4 text-left">
+            <span className="block font-display text-xl font-bold leading-none text-white">{name}</span>
+            <span className="mt-1.5 block text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-white/75">Client story</span>
           </span>
         </button>
       )}
