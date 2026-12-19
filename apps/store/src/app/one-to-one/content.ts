@@ -9,7 +9,7 @@ const IMG = "/one-to-one";
 
 export const PROGRAM = "100Transform";
 export const CTA = "Book your discovery call";
-export const SCARCITY = "Manjula takes on only a handful of women every month for 100Transform.";
+export const SCARCITY = "Manjula takes on only 35 women every month for 100Transform.";
 
 export const hero = {
   eyebrow: "100 days · 4 experts · 1\u00a0woman:\u00a0you",
