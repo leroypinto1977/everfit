@@ -8,10 +8,12 @@ import { Gallery, Video, VideoTestimonial } from "./Widgets";
 import {
   CTA,
   MARQUEE,
+  about,
   SCARCITY,
   beforeAfter,
   coach,
   footer,
+  forWhom,
   guarantees,
   hero,
   journey,
@@ -151,7 +153,7 @@ export default function TransformPage() {
           <div className="text-center lg:text-left">
             <p
               style={{ animationDelay: "0.08s" }}
-              className="anim-rise mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-brand"
+              className="anim-rise mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-1.5 text-[0.65rem] uppercase tracking-[0.14em] text-brand sm:text-xs sm:tracking-[0.2em]"
             >
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-accent" />
               {hero.eyebrow}
@@ -179,8 +181,8 @@ export default function TransformPage() {
               className="anim-rise mt-9 flex flex-wrap items-center justify-center gap-5 lg:justify-start"
             >
               <BookCall />
-              <a href="#results" className="group text-sm text-muted transition-colors hover:text-brand">
-                See real results
+              <a href="#what" className="group text-sm text-muted transition-colors hover:text-brand">
+                What makes it different
                 <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">→</span>
               </a>
             </div>
@@ -219,6 +221,132 @@ export default function TransformPage() {
       </section>
 
       <Marquee />
+
+      {/* ---------- what is 100Transform: 100 days · 4 experts · 1 woman ---------- */}
+      <section id="what" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-20 sm:py-28">
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+          <SectionHead eyebrow={about.eyebrow} heading={about.heading} accent={about.headingAccent} />
+          <Reveal>
+            <p className="max-w-xl text-lg leading-relaxed text-muted">{about.body}</p>
+          </Reveal>
+        </div>
+
+        <div className="mt-14 grid gap-5 md:grid-cols-3">
+          {about.formula.map((f, i) => {
+            const you = i === about.formula.length - 1;
+            return (
+              <Reveal key={f.n} delay={i * 0.12}>
+                <div
+                  className={`relative h-full overflow-hidden rounded-[2rem] p-8 sm:p-9 ${
+                    you
+                      ? "bg-brand text-white shadow-[0_24px_70px_rgba(43,51,125,0.35)]"
+                      : "border border-line bg-card shadow-[0_2px_24px_rgba(43,51,125,0.06)]"
+                  }`}
+                >
+                  {you && (
+                    <div className="pointer-events-none absolute -right-16 -top-10 w-64 text-white opacity-[0.08]">
+                      <InfinityMark className="w-full" />
+                    </div>
+                  )}
+                  <p className="relative flex items-baseline gap-3">
+                    <span className={`font-display text-7xl font-black leading-none sm:text-8xl ${you ? "text-white" : "text-brand"}`}>
+                      {f.n}
+                    </span>
+                    <span className={`text-xs font-semibold uppercase tracking-[0.25em] ${you ? "text-accent-soft" : "text-accent"}`}>
+                      {f.label}
+                    </span>
+                  </p>
+                  <p className={`relative mt-6 leading-relaxed ${you ? "text-white/80" : "text-muted"}`}>{f.body}</p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+
+        <Reveal className="mt-16">
+          <div className="overflow-hidden rounded-[2rem] border border-line bg-card shadow-[0_2px_24px_rgba(43,51,125,0.06)]">
+            <h3 className="px-6 pt-8 font-display text-2xl font-bold text-brand sm:px-10 sm:pt-10 sm:text-3xl">{about.compareHeading}</h3>
+            <div className="mt-6 hidden grid-cols-[0.7fr_1fr_1.2fr] gap-4 border-b border-line px-10 pb-3 text-xs font-semibold uppercase tracking-[0.2em] md:grid">
+              <span />
+              <span className="text-muted">{about.them}</span>
+              <span className="text-accent">{about.us}</span>
+            </div>
+            <ul>
+              {about.rows.map((r) => (
+                <li
+                  key={r.topic}
+                  className="grid gap-2 border-b border-line px-6 py-5 last:border-b-0 sm:px-10 md:grid-cols-[0.7fr_1fr_1.2fr] md:items-center md:gap-4"
+                >
+                  <span className="font-display text-sm font-bold uppercase tracking-[0.12em] text-brand/70">{r.topic}</span>
+                  <span className="flex items-start gap-2.5 text-muted">
+                    <span className="mt-0.5 text-foreground/30" aria-hidden="true">✕</span>
+                    <span className="line-through decoration-foreground/20">{r.them}</span>
+                  </span>
+                  <span className="flex items-start gap-2.5 font-medium text-foreground">
+                    <Bullet />
+                    {r.us}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ---------- who it's for ---------- */}
+      <section className="relative overflow-hidden bg-brand text-white">
+        <div className="pointer-events-none absolute -right-40 top-10 w-[620px] text-white opacity-[0.06]">
+          <InfinityMark className="w-full" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-28">
+          <SectionHead eyebrow={forWhom.eyebrow} heading={forWhom.heading} accent={forWhom.headingAccent} dark />
+          <div className="mt-14 grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+            <Reveal>
+              <div className="h-full rounded-[2rem] bg-white p-8 text-foreground shadow-[0_24px_70px_rgba(0,0,0,0.25)] sm:p-10">
+                <p className="text-xs uppercase tracking-[0.25em] text-accent">{forWhom.yesTitle}</p>
+                <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+                  {forWhom.yes.map((y) => (
+                    <li key={y} className="flex gap-3 leading-relaxed text-foreground/85">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="m5 12 5 5L20 7" />
+                        </svg>
+                      </span>
+                      {y}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-9">
+                  <BookCall label="This is me — apply now" />
+                </div>
+              </div>
+            </Reveal>
+            <Reveal delay={0.12}>
+              <div className="h-full rounded-[2rem] border border-white/15 bg-white/5 p-8 sm:p-10">
+                <p className="text-xs uppercase tracking-[0.25em] text-white/50">{forWhom.noTitle}</p>
+                <ul className="mt-6 space-y-4">
+                  {forWhom.no.map((n, i) => (
+                    <li key={n} className="flex gap-3 leading-relaxed text-white/70">
+                      <span className="mt-0.5 shrink-0 text-white/40" aria-hidden="true">✕</span>
+                      <span>
+                        {n}
+                        {i === forWhom.no.length - 1 && (
+                          <>
+                            {" "}
+                            <a href={forWhom.groupHref} className="whitespace-nowrap font-semibold text-white underline decoration-accent underline-offset-4 hover:text-accent-soft">
+                              See the Challenge ↗
+                            </a>
+                          </>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       {/* ---------- guarantees ---------- */}
       <section className="mx-auto max-w-7xl px-6 py-20 sm:py-28">

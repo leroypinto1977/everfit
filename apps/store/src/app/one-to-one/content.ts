@@ -12,10 +12,10 @@ export const CTA = "Book your discovery call";
 export const SCARCITY = "Manjula takes on only a handful of women every month for 100Transform.";
 
 export const hero = {
-  eyebrow: "A 100-day transformation by EVHERFIT",
+  eyebrow: "100 days · 4 experts · 1\u00a0woman:\u00a0you",
   heading: "Lose 10 kg in 100 days.",
   headingAccent: "At home.",
-  sub: "No supplements. No gym. The fastest way to your fittest self — a fully personalised 100-day program led by Manjula Narayanan and her team.",
+  sub: "100Transform is a new kind of program from EVHERFIT: a whole team, led by Manjula, working on one woman for 100 days. Built for women who have tried everything. No supplements. No gym.",
   videoId: "kRimtJXYBKY",
   videoPoster: `${IMG}/video-poster.webp`,
   proof: [
@@ -26,6 +26,7 @@ export const hero = {
 };
 
 export const MARQUEE = [
+  "100 days · 4 experts · 1 you",
   "100 days to a new you",
   "Lose 10 kg at home",
   "No supplements",
@@ -34,6 +35,69 @@ export const MARQUEE = [
   "Led by Manjula",
   "Be the woman",
 ];
+
+/**
+ * What 100Transform is and what sets it apart. Every row is something the
+ * program already promises (this page, the form, the storefront) — keep it so.
+ */
+export const about = {
+  eyebrow: "What is 100Transform",
+  heading: "A whole team.",
+  headingAccent: "One woman. 100\u00a0days.",
+  body: "Most programs give a hundred women one plan. 100Transform turns that around: a team of four, led by Manjula, works on one woman, you, for 100 days, until the new habits are yours for good.",
+  formula: [
+    {
+      n: "100",
+      label: "days",
+      body: "Long enough to change your habits, not just the number on the scale. Short enough to stay focused from day one.",
+    },
+    {
+      n: "4",
+      label: "experts",
+      body: "A certified trainer, a clinical nutritionist, an accountability partner and a client care manager, with Manjula leading them.",
+    },
+    {
+      n: "1",
+      label: "woman: you",
+      body: "Every workout, every meal plan and every check-in is built around your body, your health and your day.",
+    },
+  ],
+  compareHeading: "Not a diet. Not a group class.",
+  them: "Most programs",
+  us: "100Transform",
+  rows: [
+    { topic: "Your plan", them: "One plan for everyone", us: "Workouts and diet built for your body and lifestyle" },
+    { topic: "Who guides you", them: "An app, a PDF or a crowded class", us: "Manjula, a certified trainer, a clinical nutritionist and an accountability partner" },
+    { topic: "Women’s health", them: "PCOS, thyroid and joint pain rarely considered", us: "Planned around PCOS, thyroid, post-pregnancy weight and joint pain" },
+    { topic: "Where", them: "A gym membership", us: "At home, around your day" },
+    { topic: "What it takes", them: "Supplements and crash diets", us: "No supplements. Real food, real habits" },
+    { topic: "Staying on track", them: "You’re on your own after week two", us: "A daily check-in, every day for 100 days" },
+    { topic: "After it ends", them: "The weight comes back", us: "Habits that keep the weight off" },
+  ],
+};
+
+/** Who it's for — drawn from the application form's own answers. */
+export const forWhom = {
+  eyebrow: "Who it’s for",
+  heading: "Made for the woman",
+  headingAccent: "who puts everyone else first.",
+  yesTitle: "100Transform is for you if…",
+  yes: [
+    "You’ve tried diets and workouts before, but the weight keeps coming back",
+    "You’re carrying stubborn belly fat, or weight from your pregnancy",
+    "You’re managing PCOS, thyroid or hormonal weight gain",
+    "Knee, back or joint pain keeps you from regular workouts",
+    "You start strong, then lose steam after a few weeks",
+    "Work, home and family leave you almost no time for yourself",
+  ],
+  noTitle: "It’s not for you if…",
+  no: [
+    "You want a quick crash diet, a pill or a supplement",
+    "You aren’t ready to give yourself 100 days",
+    "You’d rather train in a live group. Our 4-Week Challenge is made for that",
+  ],
+  groupHref: "https://4week.evherfit.com/",
+};
 
 export const guarantees = {
   eyebrow: "Your success begins with action",
