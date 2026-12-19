@@ -3,13 +3,13 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "100Transform — a 100-day transformation by EVHERFIT" },
   description:
-    "100Transform: a fully personalised 100-day program led by Manjula Narayanan. Lose 10 kg in 100 days at home — no supplements, no gym needed.",
+    "100Transform by EVHERFIT: 100 days, 4 experts, 1 woman — you. A personal team led by Manjula Narayanan. Lose 10 kg in 100 days at home, no supplements, no gym.",
   // Served at 100transform.evherfit.com (deploy/hostinger/100transform).
   alternates: { canonical: "https://100transform.evherfit.com/" },
   openGraph: {
     url: "https://100transform.evherfit.com/",
     title: "100Transform by EVHERFIT",
-    description: "Lose 10 kg in 100 days, at home. No supplements, no gym.",
+    description: "100 days. 4 experts. 1 woman: you. Lose 10 kg at home, no supplements, no gym.",
   },
 };
 
