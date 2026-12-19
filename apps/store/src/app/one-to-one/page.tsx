@@ -17,7 +17,6 @@ import {
   startNow,
   stories,
   supportTeam,
-  whyChoose,
 } from "./content";
 
 /*
@@ -103,10 +102,7 @@ function Scarcity() {
     <section className="px-6 py-10 sm:py-14">
       <Reveal>
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 rounded-[2rem] border border-line bg-card px-6 py-10 text-center shadow-[0_2px_24px_rgba(43,51,125,0.06)] sm:flex-row sm:justify-between sm:px-10 sm:text-left">
-          <p className="flex items-start gap-3 text-balance font-display text-xl font-bold leading-snug text-brand sm:text-2xl">
-            <span className="mt-2.5 hidden h-2 w-2 shrink-0 animate-pulse rounded-full bg-accent sm:block" />
-            {SCARCITY}
-          </p>
+          <p className="text-balance font-display text-xl font-bold leading-snug text-brand sm:text-2xl">{SCARCITY}</p>
           <BookCall className="shrink-0" />
         </div>
       </Reveal>
@@ -363,68 +359,8 @@ export default function TransformPage() {
         </div>
       </section>
 
-      {/* ---------- why 100Transform ---------- */}
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:py-28">
-        <SectionHead eyebrow={whyChoose.eyebrow} heading={whyChoose.heading} accent={whyChoose.headingAccent} />
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {whyChoose.cards.map((c, i) => {
-            const lead = i === 0;
-            return (
-              <Reveal key={c.title} delay={(i % 3) * 0.1} className={lead ? "md:col-span-2" : undefined}>
-                <div
-                  className={`relative h-full overflow-hidden rounded-[2rem] p-8 sm:p-9 ${
-                    lead
-                      ? "bg-brand text-white shadow-[0_24px_70px_rgba(43,51,125,0.35)]"
-                      : "border border-line bg-card shadow-[0_2px_24px_rgba(43,51,125,0.06)]"
-                  }`}
-                >
-                  {lead && (
-                    <div className="pointer-events-none absolute -right-16 -top-12 w-72 text-white opacity-[0.08]">
-                      <InfinityMark className="w-full" />
-                    </div>
-                  )}
-                  <span
-                    className={`relative flex h-12 w-12 items-center justify-center rounded-2xl ${
-                      lead ? "bg-white/15 text-white" : "bg-accent-soft text-accent"
-                    }`}
-                  >
-                    <Icon name={c.icon} />
-                  </span>
-                  <h3
-                    className={`relative mt-6 font-display font-bold leading-snug ${
-                      lead ? "max-w-md text-3xl text-white" : "text-xl text-brand"
-                    }`}
-                  >
-                    {c.title}
-                  </h3>
-                  <p className={`relative mt-3 leading-relaxed ${lead ? "max-w-md text-white/75" : "text-muted"}`}>{c.body}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* ---------- start now ---------- */}
-      <section className="px-6 pb-20 sm:pb-28">
-        <Reveal>
-          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand to-brand-deep px-6 py-16 text-center text-white shadow-[0_24px_70px_rgba(43,51,125,0.35)] sm:px-12 sm:py-20">
-            <div className="pointer-events-none absolute -right-24 -top-16 w-[520px] text-white opacity-[0.07]">
-              <InfinityMark className="w-full" />
-            </div>
-            <div className="absolute -left-24 bottom-0 h-[360px] w-[360px] scale-150 rounded-full glow text-accent/25" />
-            <h2 className="relative mx-auto max-w-3xl text-balance font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-              {startNow.heading} <span className="text-white/60">{startNow.headingAccent}</span>
-            </h2>
-            <div className="relative mt-10 flex justify-center">
-              <BookCall label={startNow.cta} className="bg-white! text-brand! shadow-none!" />
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
       {/* ---------- stories ---------- */}
-      <section className="bg-brand-soft/60 py-20 sm:py-28">
+      <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHead eyebrow={stories.eyebrow} heading={stories.heading} accent={stories.headingAccent} />
         </div>
@@ -448,6 +384,24 @@ export default function TransformPage() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* ---------- start now ---------- */}
+      <section className="px-6 pb-20 sm:pb-28">
+        <Reveal>
+          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-brand to-brand-deep px-6 py-16 text-center text-white shadow-[0_24px_70px_rgba(43,51,125,0.35)] sm:px-12 sm:py-20">
+            <div className="pointer-events-none absolute -right-24 -top-16 w-[520px] text-white opacity-[0.07]">
+              <InfinityMark className="w-full" />
+            </div>
+            <div className="absolute -left-24 bottom-0 h-[360px] w-[360px] scale-150 rounded-full glow text-accent/25" />
+            <h2 className="relative mx-auto max-w-3xl text-balance font-display text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+              {startNow.heading} <span className="text-white/60">{startNow.headingAccent}</span>
+            </h2>
+            <div className="relative mt-10 flex justify-center">
+              <BookCall label={startNow.cta} className="bg-white! text-brand! shadow-none!" />
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       {/* ---------- closing ---------- */}

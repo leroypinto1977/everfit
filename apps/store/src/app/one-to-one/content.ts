@@ -75,39 +75,6 @@ export const journey = {
   ],
 };
 
-export const whyChoose = {
-  eyebrow: "Why 100Transform",
-  heading: "Built for results.",
-  headingAccent: "Built for you.",
-  cards: [
-    {
-      icon: "calendar",
-      title: "Results you can see in the first month",
-      body: "Visible improvements in your health, energy and focus within just one month.",
-    },
-    {
-      icon: "plan",
-      title: "Workout + diet plans made just for you",
-      body: "Expert-crafted plans tailored to your body and lifestyle, so you reach your goal faster.",
-    },
-    {
-      icon: "check",
-      title: "Daily accountability",
-      body: "Guided daily check-ins keep you consistent, disciplined and on track.",
-    },
-    {
-      icon: "coach",
-      title: "Manjula leads your journey",
-      body: "Personal guidance from Manjula herself — not a faceless team.",
-    },
-    {
-      icon: "shield",
-      title: "A complete professional support system",
-      body: "Experts, resources and tools behind you for every one of your 100 days.",
-    },
-  ],
-} as const;
-
 export const coach = {
   eyebrow: "Your transformation coach",
   name: "Manjula Narayanan",
