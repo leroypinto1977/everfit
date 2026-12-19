@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 /** Poster first; the YouTube player only loads once the visitor presses play. */
 export function Video({ id, poster }: { id: string; poster: string }) {
@@ -36,150 +36,81 @@ export function Video({ id, poster }: { id: string; poster: string }) {
   );
 }
 
-const Arrow = ({ dir }: { dir: "left" | "right" }) => (
-  <svg viewBox="0 0 24 24" className="h-6 w-6 fill-current" aria-hidden="true">
-    <path d={dir === "left" ? "M15.4 7.4 14 6l-6 6 6 6 1.4-1.4-4.6-4.6z" : "M8.6 7.4 10 6l6 6-6 6-1.4-1.4 4.6-4.6z"} />
-  </svg>
-);
-
-/** Horizontal snap carousel: arrows on desktop, swipe on touch, click-drag with a mouse. */
 type Slide = string | { src: string; alt: string };
 
 /**
- * Snap carousel with arrows and mouse drag. "photo" shows square tiles, four
- * across; "screenshot" shows tall phone screenshots, three across, each
- * opening full size so the text can be read.
+ * Infinite marquee: the list twice over, slid left by exactly one copy (the
+ * storefront's `animate-marquee`, -50%), so it loops without a seam. Items
+ * carry their own right padding rather than a flex gap, which would leave the
+ * halves half a gap apart. Hover or keyboard focus pauses it; with reduced
+ * motion it stands still and scrolls by hand instead. "photo" shows square
+ * tiles; "screenshot" shows WhatsApp messages, each opening full size.
  */
 export function Gallery({
   images,
   alt,
   variant = "photo",
+  reverse = false,
 }: {
   images: Slide[];
   alt: string;
   variant?: "photo" | "screenshot";
+  reverse?: boolean;
 }) {
-  const track = useRef<HTMLUListElement>(null);
-  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
-  const dragged = useRef(false);
-  const [atStart, setAtStart] = useState(true);
-  const [atEnd, setAtEnd] = useState(false);
-
-  const update = useCallback(() => {
-    const el = track.current;
-    if (!el) return;
-    setAtStart(el.scrollLeft <= 1);
-    setAtEnd(el.scrollWidth - el.clientWidth - el.scrollLeft <= 1);
-  }, []);
-
-  useEffect(() => {
-    update();
-    window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
-  }, [update]);
-
-  const page = (dir: number) => {
-    const el = track.current!;
-    const card = el.firstElementChild;
-    const step = card ? card.getBoundingClientRect().width + 20 : el.clientWidth; // + gap-5
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: dir * step, behavior: reduce ? "auto" : "smooth" });
-  };
-
-  const onDown = (e: React.PointerEvent<HTMLUListElement>) => {
-    if (e.button !== 0 || e.pointerType !== "mouse") return; // touch already scrolls natively
-    drag.current = { x: e.clientX, left: e.currentTarget.scrollLeft, moved: false };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const onMove = (e: React.PointerEvent<HTMLUListElement>) => {
-    if (!drag.current) return;
-    const dx = e.clientX - drag.current.x;
-    if (Math.abs(dx) > 5) drag.current.moved = true;
-    e.currentTarget.scrollLeft = drag.current.left - dx;
-  };
-  const onUp = (e: React.PointerEvent<HTMLUListElement>) => {
-    if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId);
-    dragged.current = drag.current?.moved ?? false;
-    drag.current = null;
-  };
-
-  const btn =
-    "absolute top-1/2 z-10 hidden -translate-y-1/2 rounded-full border border-line bg-card p-2.5 text-brand shadow-[0_12px_36px_rgba(43,51,125,0.18)] transition hover:bg-brand hover:text-white disabled:pointer-events-none disabled:opacity-0 sm:block";
-
+  const slides = images.map((s) => (typeof s === "string" ? { src: s, alt } : s));
   return (
-    <div className="relative">
-      <button type="button" onClick={() => page(-1)} disabled={atStart} aria-label="Previous" className={`${btn} -left-3 lg:-left-5`}>
-        <Arrow dir="left" />
-      </button>
+    <div
+      role="region"
+      aria-label={alt}
+      className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_5%,#000_95%,transparent)] motion-reduce:overflow-x-auto"
+    >
       <ul
-        ref={track}
-        onScroll={update}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        onClickCapture={(e) => {
-          // A mouse drag ends in a click; don't let it open the screenshot.
-          if (dragged.current) e.preventDefault();
-          dragged.current = false;
-        }}
-        tabIndex={0}
-        aria-label={alt}
-        className="gallery-track flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+        className="animate-marquee flex w-max py-4 group-hover:[animation-play-state:paused] group-focus-within:[animation-play-state:paused]"
+        style={{ animationDuration: `${slides.length * (variant === "screenshot" ? 7 : 4)}s`, animationDirection: reverse ? "reverse" : undefined }}
       >
-        {images.map((slide) => {
-          const { src, alt: label } = typeof slide === "string" ? { src: slide, alt } : slide;
-          return variant === "screenshot" ? (
-            <li
-              key={src}
-              className="shrink-0 basis-[85%] snap-start sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
-            >
-              {/* Crops differ in length: short ones sit centred (my-auto); a long one
-                  overflows, auto margins collapse to 0, so it reads from the top and fades out. */}
-              <a
-                href={src}
-                target="_blank"
-                rel="noopener noreferrer"
-                draggable={false}
-                className="group relative flex aspect-[3/5] flex-col overflow-hidden rounded-3xl border border-line bg-[#efeae2] shadow-[0_2px_24px_rgba(43,51,125,0.06)] transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_60px_rgba(43,51,125,0.16)]"
-              >
+        {[...slides, ...slides].map(({ src, alt: label }, i) => {
+          const copy = i >= slides.length; // the second pass only exists for the loop
+          return (
+            <li key={i} aria-hidden={copy || undefined} className="shrink-0 pr-5">
+              {variant === "screenshot" ? (
+                /* Crops differ in length: short ones sit centred (my-auto); a long one
+                   overflows, auto margins collapse to 0, so it reads from the top and fades out. */
+                <a
+                  href={src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={copy ? -1 : undefined}
+                  className="group/card relative flex aspect-[3/5] w-64 flex-col overflow-hidden rounded-3xl border border-line bg-[#efeae2] shadow-[0_2px_24px_rgba(43,51,125,0.06)] transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_60px_rgba(43,51,125,0.16)] sm:w-80"
+                >
+                  <Image
+                    src={src}
+                    alt={copy ? "" : label}
+                    width={563}
+                    height={900}
+                    sizes="320px"
+                    loading="lazy"
+                    className="my-auto h-auto w-full shrink-0"
+                  />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#efeae2] to-transparent" />
+                  <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-card/95 px-4 py-1.5 text-xs font-semibold text-brand shadow-[0_8px_24px_rgba(43,51,125,0.15)] transition group-hover/card:bg-brand group-hover/card:text-white">
+                    Read full message ↗
+                  </span>
+                </a>
+              ) : (
                 <Image
                   src={src}
-                  alt={label}
-                  width={563}
-                  height={900}
-                  sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 400px"
+                  alt={copy ? "" : label}
+                  width={800}
+                  height={800}
+                  sizes="288px"
                   loading="lazy"
-                  draggable={false}
-                  className="my-auto h-auto w-full shrink-0 select-none"
+                  className="aspect-square w-60 rounded-3xl border border-line bg-card object-contain shadow-[0_2px_24px_rgba(43,51,125,0.06)] sm:w-72"
                 />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#efeae2] to-transparent" />
-                <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-card/95 px-4 py-1.5 text-xs font-semibold text-brand shadow-[0_8px_24px_rgba(43,51,125,0.15)] transition group-hover:bg-brand group-hover:text-white">
-                  Read full message ↗
-                </span>
-              </a>
-            </li>
-          ) : (
-            <li
-              key={src}
-              className="shrink-0 basis-full snap-start sm:basis-[calc((100%-2.5rem)/3)] lg:basis-[calc((100%-3.75rem)/4)]"
-            >
-              <Image
-                src={src}
-                alt={label}
-                width={800}
-                height={800}
-                loading="lazy"
-                draggable={false}
-                className="aspect-square w-full select-none rounded-3xl border border-line bg-card object-contain shadow-[0_2px_24px_rgba(43,51,125,0.06)]"
-              />
+              )}
             </li>
           );
         })}
       </ul>
-      <button type="button" onClick={() => page(1)} disabled={atEnd} aria-label="Next" className={`${btn} -right-3 lg:-right-5`}>
-        <Arrow dir="right" />
-      </button>
     </div>
   );
 }

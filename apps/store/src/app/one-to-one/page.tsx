@@ -244,10 +244,10 @@ export default function TransformPage() {
       <section id="results" className="scroll-mt-20 bg-brand-soft/60 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHead eyebrow={beforeAfter.eyebrow} heading={beforeAfter.heading} accent={beforeAfter.headingAccent} />
-          <Reveal className="mt-14">
-            <Gallery images={beforeAfter.images} alt="Client transformation, before and after" />
-          </Reveal>
         </div>
+        <Reveal className="mt-10">
+          <Gallery images={beforeAfter.images} alt="Client transformation, before and after" />
+        </Reveal>
       </section>
 
       {/* ---------- the 100 days ---------- */}
@@ -427,9 +427,11 @@ export default function TransformPage() {
       <section className="bg-brand-soft/60 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-6">
           <SectionHead eyebrow={stories.eyebrow} heading={stories.heading} accent={stories.headingAccent} />
-          <Reveal className="mt-14">
-            <Gallery images={stories.screenshots} alt="Client WhatsApp messages" variant="screenshot" />
-          </Reveal>
+        </div>
+        <Reveal className="mt-10">
+          <Gallery images={stories.screenshots} alt="Client WhatsApp messages" variant="screenshot" reverse />
+        </Reveal>
+        <div className="mx-auto max-w-7xl px-6">
           <Reveal className="mt-14">
             <div className="rounded-[2rem] border border-line bg-card p-8 shadow-[0_2px_24px_rgba(43,51,125,0.06)] sm:p-11">
               <h3 className="text-balance font-display text-3xl font-bold leading-tight tracking-tight text-brand sm:text-4xl">

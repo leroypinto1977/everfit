@@ -273,10 +273,4 @@ body:has(.one-to-one) [data-site-header] {
 .animate-pop { animation: pop 0.35s ease-out both; }
 .animate-step { animation: step 0.3s ease-out both; }
 
-.gallery-track {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-brand) var(--color-brand-soft);
-  cursor: grab;
-}
-.gallery-track:active { cursor: grabbing; }
 
