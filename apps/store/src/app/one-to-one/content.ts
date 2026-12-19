@@ -170,7 +170,7 @@ export const stories = {
     "a client who became more disciplined and consistent in fitness and lifestyle",
     "a client who learned to understand her body and push her boundaries",
     "a client thanking her trainer for outstanding motivation and support",
-  ].map((about, i) => ({ src: `${IMG}/story-${i + 1}.webp`, alt: `WhatsApp message from ${about}` })),
+  ].map((about, i) => ({ src: `${IMG}/message-${i + 1}.webp`, alt: `WhatsApp message from ${about}` })),
   resultsHeading: "The life-changing results",
   resultsAccent: "you can expect.",
   results: [
