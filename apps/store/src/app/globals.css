@@ -252,44 +252,12 @@ body {
   }
 }
 
-/* ---- 1-to-1 landing page (/one-to-one) ----
-   Its own palette, ported from 1-to-1.evherfit.com. `bg-card` / `text-muted`
-   read --card / --muted (see @theme inline above), so the wrapper repoints
-   them instead of adding clashing token names. */
-@theme {
-  --color-navy: #091650;
-  --color-band: #122062;
-  --color-cyan: #0ad3ef;
-  --color-crimson: #ef074a;
-}
+/* ---- 100Transform landing page (/one-to-one, served at 100transform.evherfit.com) ----
+   Uses the storefront's own tokens; only page-specific bits live here. */
 
-.one-to-one {
-  --card: #16256e;
-  --muted: #dadada;
-}
-
-/* The 1-to-1 page has no storefront navbar (see SiteHeader). */
+/* It has its own header, not the storefront navbar (see SiteHeader). */
 body:has(.one-to-one) [data-site-header] {
   display: none;
-}
-
-.shimmer-button {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  color: #fff;
-}
-.shimmer-button::before {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  animation: shimmer 1.2s infinite linear;
-  background: linear-gradient(to right, #fff0 35%, #ffffff4d, #fff0 65%);
-}
-@keyframes shimmer {
-  from { transform: translateX(-70%); }
-  to { transform: translateX(70%); }
 }
 
 @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -307,11 +275,8 @@ body:has(.one-to-one) [data-site-header] {
 
 .gallery-track {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-cyan) #16256e;
+  scrollbar-color: var(--color-brand) var(--color-brand-soft);
   cursor: grab;
 }
 .gallery-track:active { cursor: grabbing; }
 
-@media (prefers-reduced-motion: reduce) {
-  .shimmer-button::before { display: none; }
-}

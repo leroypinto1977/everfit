@@ -64,7 +64,7 @@ export default function Coach() {
               home, because she coaches with a cultural understanding of everyday
               Indian households — where a woman&apos;s time is never fully her
               own, and thirty minutes has to count. Join her live Challenge or
-              train personally through One-to-One coaching.
+              train personally through 100Transform, her 100-day program.
             </p>
           </Reveal>
 
