@@ -3,7 +3,8 @@ import Reveal from "@/components/Reveal";
 import SplitText from "@/components/SplitText";
 import { InfinityMark } from "@everfit/core/components/Logo";
 import LeadForm, { BookCall } from "./LeadForm";
-import { Gallery, Icon, Video } from "./Widgets";
+import { TeamArt } from "./TeamArt";
+import { Gallery, Video, VideoTestimonial } from "./Widgets";
 import {
   CTA,
   MARQUEE,
@@ -17,7 +18,7 @@ import {
   startNow,
   stories,
   supportTeam,
-  whyChoose,
+  videos,
 } from "./content";
 
 /*
@@ -103,10 +104,7 @@ function Scarcity() {
     <section className="px-6 py-10 sm:py-14">
       <Reveal>
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 rounded-[2rem] border border-line bg-card px-6 py-10 text-center shadow-[0_2px_24px_rgba(43,51,125,0.06)] sm:flex-row sm:justify-between sm:px-10 sm:text-left">
-          <p className="flex items-start gap-3 text-balance font-display text-xl font-bold leading-snug text-brand sm:text-2xl">
-            <span className="mt-2.5 hidden h-2 w-2 shrink-0 animate-pulse rounded-full bg-accent sm:block" />
-            {SCARCITY}
-          </p>
+          <p className="text-balance font-display text-xl font-bold leading-snug text-brand sm:text-2xl">{SCARCITY}</p>
           <BookCall className="shrink-0" />
         </div>
       </Reveal>
@@ -350,12 +348,15 @@ export default function TransformPage() {
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {supportTeam.members.map((m, i) => (
               <Reveal key={m.title} delay={i * 0.1}>
-                <div className="group h-full rounded-[2rem] border border-line bg-card p-7 shadow-[0_2px_24px_rgba(43,51,125,0.06)] transition duration-300 hover:-translate-y-1 hover:border-brand/30">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                    <Icon name={m.icon} className="h-7 w-7" />
-                  </span>
-                  <h3 className="mt-6 font-display text-xl font-bold text-brand">{m.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted">{m.body}</p>
+                <div className="group h-full overflow-hidden rounded-[2rem] border border-line bg-card p-3 shadow-[0_2px_24px_rgba(43,51,125,0.06)] transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_60px_rgba(43,51,125,0.14)]">
+                  <div className="relative overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-brand-soft to-accent-soft/70 px-4 pb-2 pt-6">
+                    <span className="absolute left-4 top-4 font-display text-sm font-bold text-brand/40">0{i + 1}</span>
+                    <TeamArt name={m.art} className="mx-auto w-full max-w-[240px] transition duration-500 group-hover:scale-105" />
+                  </div>
+                  <div className="px-4 pb-5 pt-6">
+                    <h3 className="font-display text-xl font-bold text-brand">{m.title}</h3>
+                    <p className="mt-2 leading-relaxed text-muted">{m.body}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -363,45 +364,42 @@ export default function TransformPage() {
         </div>
       </section>
 
-      {/* ---------- why 100Transform ---------- */}
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:py-28">
-        <SectionHead eyebrow={whyChoose.eyebrow} heading={whyChoose.heading} accent={whyChoose.headingAccent} />
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {whyChoose.cards.map((c, i) => {
-            const lead = i === 0;
-            return (
-              <Reveal key={c.title} delay={(i % 3) * 0.1} className={lead ? "md:col-span-2" : undefined}>
-                <div
-                  className={`relative h-full overflow-hidden rounded-[2rem] p-8 sm:p-9 ${
-                    lead
-                      ? "bg-brand text-white shadow-[0_24px_70px_rgba(43,51,125,0.35)]"
-                      : "border border-line bg-card shadow-[0_2px_24px_rgba(43,51,125,0.06)]"
-                  }`}
-                >
-                  {lead && (
-                    <div className="pointer-events-none absolute -right-16 -top-12 w-72 text-white opacity-[0.08]">
-                      <InfinityMark className="w-full" />
-                    </div>
-                  )}
-                  <span
-                    className={`relative flex h-12 w-12 items-center justify-center rounded-2xl ${
-                      lead ? "bg-white/15 text-white" : "bg-accent-soft text-accent"
-                    }`}
-                  >
-                    <Icon name={c.icon} />
-                  </span>
-                  <h3
-                    className={`relative mt-6 font-display font-bold leading-snug ${
-                      lead ? "max-w-md text-3xl text-white" : "text-xl text-brand"
-                    }`}
-                  >
-                    {c.title}
-                  </h3>
-                  <p className={`relative mt-3 leading-relaxed ${lead ? "max-w-md text-white/75" : "text-muted"}`}>{c.body}</p>
-                </div>
-              </Reveal>
-            );
-          })}
+      {/* ---------- stories ---------- */}
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHead eyebrow={stories.eyebrow} heading={stories.heading} accent={stories.headingAccent} />
+        </div>
+        <Reveal className="mt-10">
+          <Gallery images={stories.screenshots} alt="Client WhatsApp messages" variant="screenshot" reverse />
+        </Reveal>
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="mt-20">
+            <SectionHead eyebrow={videos.eyebrow} heading={videos.heading} accent={videos.headingAccent} />
+          </div>
+          <ul className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0">
+            {videos.items.map((v, i) => (
+              <li key={v.id} className="shrink-0 basis-[62%] snap-start sm:basis-[38%] lg:basis-auto">
+                <Reveal delay={i * 0.08}>
+                  <VideoTestimonial id={v.id} poster={v.poster} n={i + 1} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+          <Reveal className="mt-14">
+            <div className="rounded-[2rem] border border-line bg-card p-8 shadow-[0_2px_24px_rgba(43,51,125,0.06)] sm:p-11">
+              <h3 className="text-balance font-display text-3xl font-bold leading-tight tracking-tight text-brand sm:text-4xl">
+                {stories.resultsHeading} <span className="text-foreground/55">{stories.resultsAccent}</span>
+              </h3>
+              <ul className="mt-8 grid gap-x-10 gap-y-4 md:grid-cols-2">
+                {stories.results.map((r) => (
+                  <li key={r} className="flex gap-3 leading-relaxed text-foreground/80">
+                    <Bullet />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -421,33 +419,6 @@ export default function TransformPage() {
             </div>
           </div>
         </Reveal>
-      </section>
-
-      {/* ---------- stories ---------- */}
-      <section className="bg-brand-soft/60 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHead eyebrow={stories.eyebrow} heading={stories.heading} accent={stories.headingAccent} />
-        </div>
-        <Reveal className="mt-10">
-          <Gallery images={stories.screenshots} alt="Client WhatsApp messages" variant="screenshot" reverse />
-        </Reveal>
-        <div className="mx-auto max-w-7xl px-6">
-          <Reveal className="mt-14">
-            <div className="rounded-[2rem] border border-line bg-card p-8 shadow-[0_2px_24px_rgba(43,51,125,0.06)] sm:p-11">
-              <h3 className="text-balance font-display text-3xl font-bold leading-tight tracking-tight text-brand sm:text-4xl">
-                {stories.resultsHeading} <span className="text-foreground/55">{stories.resultsAccent}</span>
-              </h3>
-              <ul className="mt-8 grid gap-x-10 gap-y-4 md:grid-cols-2">
-                {stories.results.map((r) => (
-                  <li key={r} className="flex gap-3 leading-relaxed text-foreground/80">
-                    <Bullet />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
-        </div>
       </section>
 
       {/* ---------- closing ---------- */}

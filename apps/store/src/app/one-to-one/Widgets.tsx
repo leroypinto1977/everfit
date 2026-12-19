@@ -36,6 +36,42 @@ export function Video({ id, poster }: { id: string; poster: string }) {
   );
 }
 
+/** A vertical client video: poster first, the YouTube player only once it's pressed. */
+export function VideoTestimonial({ id, poster, n }: { id: string; poster: string; n: number }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <div className="relative aspect-[9/16] overflow-hidden rounded-3xl bg-brand-deep shadow-[0_24px_60px_rgba(43,51,125,0.18)]">
+      {playing ? (
+        <iframe
+          className="absolute inset-0 h-full w-full"
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`}
+          title={`100Transform client testimonial ${n}`}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          aria-label={`Play client testimonial ${n}`}
+          className="group absolute inset-0 h-full w-full"
+        >
+          <Image src={poster} alt="" fill sizes="(max-width: 640px) 70vw, 260px" className="object-cover transition duration-500 group-hover:scale-105" />
+          <span className="absolute inset-0 bg-gradient-to-t from-brand-deep/70 via-transparent to-transparent" />
+          <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-[0_12px_36px_rgba(43,51,125,0.35)] ring-8 ring-white/25 transition group-hover:scale-110">
+            <svg viewBox="0 0 24 24" className="ml-0.5 h-6 w-6 fill-brand" aria-hidden="true">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+          <span className="absolute bottom-4 left-4 rounded-full bg-white/15 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur">
+            Client story
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
 type Slide = string | { src: string; alt: string };
 
 /**
@@ -112,26 +148,5 @@ export function Gallery({
         })}
       </ul>
     </div>
-  );
-}
-
-/** The few line icons the page needs, drawn to match each other. */
-const ICONS = {
-  calendar: <><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18M8 15h3" /></>,
-  plan: <><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01" /></>,
-  check: <><circle cx="12" cy="12" r="10" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>,
-  coach: <><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></>,
-  shield: <><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></>,
-  trainer: <path d="M14.4 14.4 9.6 9.6M18.66 21.49a2 2 0 1 1-2.83-2.83l-1.77 1.77a2 2 0 1 1-2.83-2.83l6.37-6.36a2 2 0 1 1 2.82 2.83l-1.76 1.76a2 2 0 1 1 2.82 2.83zM21.5 21.5l-1.4-1.4M3.9 3.9 2.5 2.5M6.4 12.77a2 2 0 1 1-2.83-2.83l1.77-1.77a2 2 0 1 1-2.83-2.83l2.83-2.82a2 2 0 1 1 2.83 2.82l1.76-1.76a2 2 0 1 1 2.83 2.83z" />,
-  nutrition: <><path d="M12 6.53V3a1 1 0 0 1 1-1" /><path d="M18.24 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.47A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.76 10 3 3 0 0 0 3.65.65 5.5 5.5 0 0 1 5.18 0 3 3 0 0 0 3.65-.65" /></>,
-  partner: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></>,
-  care: <><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z" /><path d="M21 16v2a4 4 0 0 1-4 4h-5" /></>,
-};
-
-export function Icon({ name, className = "h-6 w-6" }: { name: keyof typeof ICONS; className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      {ICONS[name]}
-    </svg>
   );
 }

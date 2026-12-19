@@ -75,39 +75,6 @@ export const journey = {
   ],
 };
 
-export const whyChoose = {
-  eyebrow: "Why 100Transform",
-  heading: "Built for results.",
-  headingAccent: "Built for you.",
-  cards: [
-    {
-      icon: "calendar",
-      title: "Results you can see in the first month",
-      body: "Visible improvements in your health, energy and focus within just one month.",
-    },
-    {
-      icon: "plan",
-      title: "Workout + diet plans made just for you",
-      body: "Expert-crafted plans tailored to your body and lifestyle, so you reach your goal faster.",
-    },
-    {
-      icon: "check",
-      title: "Daily accountability",
-      body: "Guided daily check-ins keep you consistent, disciplined and on track.",
-    },
-    {
-      icon: "coach",
-      title: "Manjula leads your journey",
-      body: "Personal guidance from Manjula herself — not a faceless team.",
-    },
-    {
-      icon: "shield",
-      title: "A complete professional support system",
-      body: "Experts, resources and tools behind you for every one of your 100 days.",
-    },
-  ],
-} as const;
-
 export const coach = {
   eyebrow: "Your transformation coach",
   name: "Manjula Narayanan",
@@ -129,10 +96,10 @@ export const supportTeam = {
   blurb:
     "Along with Manjula’s personal guidance, a dedicated team is assigned to you — tracking your progress, answering your questions and keeping you motivated every step of the way.",
   members: [
-    { icon: "trainer", title: "Certified Fitness Trainer", body: "Custom workouts tailored to you" },
-    { icon: "nutrition", title: "Clinical Nutritionist", body: "Plans that fit your taste & lifestyle" },
-    { icon: "partner", title: "Accountability Partner", body: "Daily consistency, guaranteed" },
-    { icon: "care", title: "Client Care Manager", body: "Smooth onboarding & support" },
+    { art: "trainer", title: "Certified Fitness Trainer", body: "Custom workouts tailored to you" },
+    { art: "nutrition", title: "Clinical Nutritionist", body: "Plans that fit your taste & lifestyle" },
+    { art: "partner", title: "Accountability Partner", body: "Daily consistency, guaranteed" },
+    { art: "care", title: "Client Care Manager", body: "Smooth onboarding & support" },
   ],
 } as const;
 
@@ -182,6 +149,23 @@ export const stories = {
     "Regain control over your body & health",
     "No more “I tried everything but nothing worked”",
   ],
+};
+
+/**
+ * Client video testimonials, unlisted on Manju's YouTube channel (Dec 2026).
+ * All vertical. Two of the seven links sent were re-uploads of these
+ * (XpeQ0SP-vRY = fcVl1605Gn4, kie0lrvzU68 = X7hJbC6aXKU), so they're left out.
+ * `poster` is YouTube's vertical frame where it has one; fcVl1605Gn4 only has
+ * the 4:3 one, which the card crops to its centre.
+ */
+export const videos = {
+  eyebrow: "In their own voices",
+  heading: "Hear it",
+  headingAccent: "from them.",
+  items: ["fcVl1605Gn4", "X7hJbC6aXKU", "D-Khf_n-etM", "tE9RgIMX8Mc", "9Ycu_D8dZIk"].map((id) => ({
+    id,
+    poster: `https://i.ytimg.com/vi/${id}/${id === "fcVl1605Gn4" ? "hqdefault" : "oardefault"}.jpg`,
+  })),
 };
 
 export const footer = {
