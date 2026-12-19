@@ -13,7 +13,7 @@ export const SCARCITY = "Manjula takes on only 35 women every month for 100Trans
 
 export const hero = {
   eyebrow: "100 days · 4 experts · 1\u00a0woman:\u00a0you",
-  heading: "Lose 10 kg in 100 days.",
+  heading: "Lose 10 kg in 100\u00a0days.",
   headingAccent: "At home.",
   sub: "100Transform is a new kind of program from EVHERFIT: a whole team, led by Manjula, working on one woman for 100 days. Built for women who have tried everything. No supplements. No gym.",
   videoId: "kRimtJXYBKY",
