@@ -35,11 +35,11 @@ export const PROGRAMS: Program[] = [
   },
   {
     key: "one-to-one",
-    badge: "1-to-1 · Personalised",
-    name: "One-to-One Coaching",
+    badge: "100 days · Personalised",
+    name: "100Transform",
     tagline: "Your fittest self, faster.",
     desc:
-      "A personalised plan from Manjula and her team: custom workouts, a clinical nutritionist and daily accountability. Lose up to 10 kg in 90 days, organically.",
+      "A personalised plan from Manjula and her team: custom workouts, a clinical nutritionist and daily accountability. Lose up to 10 kg in 100 days, organically.",
     points: [
       "Personalised workout + diet plan",
       "Trainer, nutritionist & accountability partner",

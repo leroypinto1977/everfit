@@ -12,7 +12,7 @@ const FIELDS = STEPS.flatMap((s) => s.fields);
 const PHONE_FIELD = FIELDS.find((f) => f.type === "tel")!;
 
 export const CTA_CLASS =
-  "shimmer-button inline-block rounded-lg bg-crimson px-8 py-4 text-center text-base font-bold uppercase tracking-wide shadow-lg transition hover:brightness-110 sm:text-lg";
+  "inline-flex items-center justify-center rounded-full bg-brand px-8 py-4 text-center font-display text-base font-bold text-white shadow-[0_12px_36px_rgba(43,51,125,0.28)] transition hover:-translate-y-0.5 hover:brightness-110 sm:text-lg";
 
 /** False during SSR and hydration, true after — for values only the browser knows, without a setState-in-effect. */
 const noop = () => () => {};
@@ -71,9 +71,9 @@ function validateStep(form: HTMLFormElement, step: number): boolean {
 
 const LABEL = "text-[0.95rem] font-semibold leading-snug";
 const INPUT =
-  "min-h-[52px] w-full rounded-xl border border-white/20 bg-white/[0.06] px-4 text-base text-white outline-none transition placeholder:text-white/35 focus:border-cyan focus:bg-white/10 focus:ring-2 focus:ring-cyan/30";
+  "min-h-[52px] w-full rounded-xl border border-line bg-card px-4 text-base text-foreground outline-none transition placeholder:text-muted/60 focus:border-brand focus:ring-4 focus:ring-brand/10";
 const OPTION =
-  "flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border border-white/15 bg-card/70 px-4 py-3 text-sm leading-snug transition hover:border-white/40 has-[:checked]:border-cyan has-[:checked]:bg-cyan/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-cyan/40";
+  "flex min-h-[52px] cursor-pointer items-center gap-3 rounded-xl border border-line bg-card px-4 py-3 text-sm leading-snug transition hover:border-brand/40 has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand/15";
 
 function PhoneInput({ f }: { f: Field }) {
   // India on the server and first paint; the visitor's own country once we can read their clock.
@@ -88,11 +88,11 @@ function PhoneInput({ f }: { f: Field }) {
         {f.label}
       </label>
       <div className="flex gap-2">
-        <div className="relative flex min-h-[52px] shrink-0 items-center gap-1.5 rounded-xl border border-white/20 bg-white/[0.06] px-3 text-base text-white transition focus-within:border-cyan focus-within:bg-white/10 focus-within:ring-2 focus-within:ring-cyan/30">
+        <div className="relative flex min-h-[52px] shrink-0 items-center gap-1.5 rounded-xl border border-line bg-card px-3 text-base text-foreground transition focus-within:border-brand focus-within:ring-4 focus-within:ring-brand/10">
           <span aria-hidden="true">
             {country.flag} +{country.code}
           </span>
-          <svg viewBox="0 0 20 20" className="h-4 w-4 text-white/50" aria-hidden="true">
+          <svg viewBox="0 0 20 20" className="h-4 w-4 text-muted" aria-hidden="true">
             <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           <select
@@ -100,7 +100,7 @@ function PhoneInput({ f }: { f: Field }) {
             value={iso}
             onChange={(e) => setIso(e.target.value)}
             aria-label="Country code"
-            className="absolute inset-0 cursor-pointer text-navy opacity-0"
+            className="absolute inset-0 cursor-pointer text-foreground opacity-0"
           >
             {COUNTRIES.map((c) => (
               <option key={c.iso} value={c.iso}>
@@ -167,7 +167,7 @@ function FieldInput({ f }: { f: Field }) {
             value={o}
             required={f.type === "radio"}
             onChange={f.type === "checkbox" ? clearGroup : undefined}
-            className="h-[18px] w-[18px] shrink-0 accent-cyan outline-none"
+            className="h-[18px] w-[18px] shrink-0 accent-brand outline-none"
           />
           {o}
         </label>
@@ -188,23 +188,23 @@ function Submitted({ refCode, onReset }: { refCode: string; onReset: () => void 
   return (
     <div role="status" className="flex flex-1 flex-col items-center justify-center gap-5 px-5 py-12 text-center">
       <svg viewBox="0 0 24 24" className="h-20 w-20 animate-pop motion-reduce:animate-none" aria-hidden="true">
-        <circle cx="12" cy="12" r="12" className="fill-cyan" />
+        <circle cx="12" cy="12" r="12" className="fill-brand" />
         <path
           d="M7 12.5l3.2 3.2L17 9"
           pathLength={1}
-          className="animate-draw fill-none stroke-navy [stroke-dasharray:1] [stroke-dashoffset:1] [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.2] motion-reduce:animate-none motion-reduce:[stroke-dashoffset:0]"
+          className="animate-draw fill-none stroke-white [stroke-dasharray:1] [stroke-dashoffset:1] [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:2.2] motion-reduce:animate-none motion-reduce:[stroke-dashoffset:0]"
         />
       </svg>
-      <h3 className="text-2xl font-extrabold leading-tight sm:text-3xl">
-        Application <span className="text-cyan">submitted</span>
+      <h3 className="font-display text-2xl font-bold italic leading-tight text-foreground sm:text-3xl">
+        Application <span className="text-brand">submitted</span>
       </h3>
-      <p className="rounded-full bg-card px-4 py-1.5 text-sm font-semibold">
-        Reference <span className="text-cyan">#{refCode}</span>
+      <p className="rounded-full border border-line bg-card px-4 py-1.5 text-sm font-semibold">
+        Reference <span className="text-brand">#{refCode}</span>
       </p>
       <p className="max-w-md text-base leading-relaxed text-muted">
         We&apos;ve received your answers. Our team will review them and connect with you regarding the next step.
       </p>
-      <button type="button" onClick={onReset} className="text-sm text-muted underline hover:text-cyan">
+      <button type="button" onClick={onReset} className="text-sm text-muted underline hover:text-brand">
         Submit another application
       </button>
     </div>
@@ -277,19 +277,19 @@ export default function LeadForm() {
       ref={dialog}
       aria-labelledby="lead-dialog-title"
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-navy p-0 text-white backdrop:bg-black/75 sm:m-auto sm:h-auto sm:max-h-[90dvh] sm:max-w-2xl sm:rounded-2xl sm:border sm:border-cyan/60 sm:shadow-2xl"
+      className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto overscroll-contain bg-background p-0 text-foreground backdrop:bg-brand-deep/60 backdrop:backdrop-blur-sm sm:m-auto sm:h-auto sm:max-h-[90dvh] sm:max-w-2xl sm:rounded-[2rem] sm:border sm:border-line sm:shadow-[0_40px_120px_rgba(35,42,104,0.35)]"
     >
       <div className="flex min-h-full flex-col">
-        <div className="sticky top-0 z-10 bg-navy/95 px-5 pb-3 pt-4 backdrop-blur">
+        <div className="sticky top-0 z-10 bg-background/95 px-5 pb-3 pt-4 backdrop-blur sm:px-7">
           <div className="flex items-center justify-between gap-4">
             <h2 id="lead-dialog-title" className="text-xs font-bold uppercase tracking-[0.18em] text-muted">
-              EVHERFIT 1-to-1 application
+              100Transform application
             </h2>
             <button
               type="button"
               onClick={() => dialog.current!.close()}
               aria-label="Close"
-              className="-mr-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-2xl leading-none text-muted transition hover:bg-card hover:text-white"
+              className="-mr-1.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-2xl leading-none text-muted transition hover:bg-brand-soft hover:text-brand"
             >
               ×
             </button>
@@ -306,7 +306,7 @@ export default function LeadForm() {
               {STEPS.map((s, i) => (
                 <span
                   key={s.accent}
-                  className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i <= step ? "bg-cyan" : "bg-white/15"}`}
+                  className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i <= step ? "bg-brand" : "bg-brand/10"}`}
                 />
               ))}
             </div>
@@ -317,14 +317,14 @@ export default function LeadForm() {
           <Submitted refCode={sent.ref} onReset={() => remember(null)} />
         ) : (
           <form noValidate onSubmit={onSubmit} className="flex flex-1 flex-col">
-            <div className="flex-1 px-5 pb-8 pt-4">
+            <div className="flex-1 px-5 pb-8 pt-4 sm:px-7">
               {STEPS.map((s, i) => (
                 <div key={s.accent} data-step={i} hidden={i !== step} className="animate-step motion-reduce:animate-none">
-                  <p className="text-xs font-semibold text-cyan">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
                     Step {i + 1} of {STEPS.length}
                   </p>
-                  <h3 tabIndex={-1} className="mt-1 text-3xl font-extrabold leading-tight outline-none">
-                    {s.title} <span className="text-cyan">{s.accent}</span>
+                  <h3 tabIndex={-1} className="mt-2 font-display text-3xl font-bold italic leading-tight text-foreground outline-none">
+                    {s.title} <span className="text-brand">{s.accent}</span>
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{s.blurb}</p>
                   <div className="mt-6 grid gap-x-4 gap-y-7 sm:grid-cols-2">
@@ -335,9 +335,9 @@ export default function LeadForm() {
                 </div>
               ))}
             </div>
-            <div className="sticky bottom-0 border-t border-white/10 bg-navy/95 px-5 py-4 backdrop-blur">
+            <div className="sticky bottom-0 border-t border-line bg-background/95 px-5 py-4 backdrop-blur sm:px-7">
               {status === "failed" && (
-                <p role="alert" className="mb-3 rounded-lg border border-crimson/60 bg-crimson/15 px-4 py-3 text-sm">
+                <p role="alert" className="mb-3 rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm">
                   Your application wasn&apos;t sent. Check your connection and press Submit again — your answers are still
                   here.
                 </p>
@@ -348,7 +348,7 @@ export default function LeadForm() {
                     type="button"
                     onClick={() => setStep(step - 1)}
                     disabled={status === "sending"}
-                    className="rounded-lg px-4 py-4 text-sm font-bold uppercase tracking-wide text-muted transition hover:text-white disabled:opacity-50"
+                    className="rounded-full px-5 py-4 font-display text-sm font-bold text-muted transition hover:text-brand disabled:opacity-50"
                   >
                     Back
                   </button>
