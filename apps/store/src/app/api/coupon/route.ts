@@ -8,7 +8,7 @@ import { getPurchasableVariant } from "@everfit/core/lib/catalog";
  * discount is recomputed again at /api/checkout.
  */
 export async function POST(req: Request) {
-  const { code, variant: variantKey } = await req.json();
+  const { code, variant: variantKey } = await req.json().catch(() => ({}));
   if (!code) return NextResponse.json({ error: "Enter a code." }, { status: 400 });
 
   const variant = await getPurchasableVariant(variantKey);

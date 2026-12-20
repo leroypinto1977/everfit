@@ -140,7 +140,9 @@ export async function saveOrder(input: {
 }) {
   const c = input.customer;
 
-  // keep one customer record per phone; the latest order wins the details
+  // One customer record per phone. An existing record keeps its details here:
+  // anyone can start a checkout with any phone number, so the details are only
+  // taken from an order once it is paid (see markPaid).
   const [cust] = await db()
     .insert(customers)
     .values({
@@ -152,17 +154,7 @@ export async function saveOrder(input: {
       state: c.state,
       pincode: c.pincode,
     })
-    .onConflictDoUpdate({
-      target: customers.phone,
-      set: {
-        name: c.name,
-        email: c.email,
-        address: c.address,
-        city: c.city,
-        state: c.state,
-        pincode: c.pincode,
-      },
-    })
+    .onConflictDoUpdate({ target: customers.phone, set: { phone: sql`excluded.phone` } }) // no-op, returns the id
     .returning({ id: customers.id });
 
   await db().insert(orders).values({
@@ -348,6 +340,15 @@ export async function markPaid(id: string, paymentId: string, method?: string, f
         .where(and(eq(orders.id, id), eq(orders.fee, 0)));
     }
     return { order: await getOrder(id), transitioned: false, lowStock: [] };
+  }
+
+  // A paid order proves the phone belongs to whoever placed it: its details now win.
+  const o = rows[0];
+  if (o.customerId) {
+    await db()
+      .update(customers)
+      .set({ name: o.name, email: o.email, address: o.address, city: o.city, state: o.state, pincode: o.pincode })
+      .where(eq(customers.id, o.customerId));
   }
 
   const variant = await adjustStock(rows[0].variantKey, -rows[0].qty, "sale", id);

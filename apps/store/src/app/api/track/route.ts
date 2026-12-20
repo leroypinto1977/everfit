@@ -9,7 +9,7 @@ import { courierName, trackingUrl } from "@everfit/core/lib/couriers";
  * sanitized: status timeline + courier number, city only (no full address).
  */
 export async function POST(req: Request) {
-  const { orderId, phone } = await req.json();
+  const { orderId, phone } = await req.json().catch(() => ({}));
   if (!orderId || !phone) {
     return NextResponse.json({ error: "Order ID and phone are required" }, { status: 400 });
   }

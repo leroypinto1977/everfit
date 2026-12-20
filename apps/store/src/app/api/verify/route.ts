@@ -22,7 +22,7 @@ function hmacMatches(expected: string, received: string): boolean {
  * sends the notification emails — never both.
  */
 export async function POST(req: Request) {
-  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await req.json();
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = await req.json().catch(() => ({}));
 
   const secret = process.env.RAZORPAY_KEY_SECRET;
   if (!secret) {
