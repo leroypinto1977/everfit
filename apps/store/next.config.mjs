@@ -25,6 +25,19 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // No page here is meant to be framed by another site (the 100transform
+        // subdomain proxies server-side, it doesn't iframe). Razorpay's checkout
+        // is a frame *inside* our page, which these don't restrict.
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      {
         source: "/:path*.:ext(jpg|jpeg|png|webp|avif|svg)",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },

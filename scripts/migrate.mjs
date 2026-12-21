@@ -24,6 +24,10 @@ if (!connectionString) {
   process.exit(1);
 }
 
+// Name the target before touching it. A local run resolves .env.local first,
+// so it migrates the development database unless DATABASE_URL is passed in.
+console.log(`Migrating ${new URL(connectionString).hostname}`);
+
 const pool = new pg.Pool({ connectionString, max: 1 });
 await migrate(drizzle(pool), { migrationsFolder: path.join(ROOT, "drizzle") });
 await pool.end();

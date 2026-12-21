@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "crypto";
 import { revalidatePath } from "next/cache";
 
 /**
@@ -20,7 +21,9 @@ const ALLOWED = new Set(["/", "/product", "/checkout"]);
 function authorized(req: Request) {
   const secret = process.env.REVALIDATE_SECRET;
   if (!secret) return false;
-  return req.headers.get("authorization") === `Bearer ${secret}`;
+  // Compare digests in constant time, so response timing can't leak the secret.
+  const digest = (v: string) => createHash("sha256").update(v).digest();
+  return timingSafeEqual(digest(req.headers.get("authorization") ?? ""), digest(`Bearer ${secret}`));
 }
 
 export async function POST(req: Request) {

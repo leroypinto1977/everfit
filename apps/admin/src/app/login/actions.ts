@@ -1,5 +1,6 @@
 "use server";
 
+import { randomBytes } from "crypto";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { db } from "@everfit/core/db";
@@ -8,6 +9,7 @@ import {
   createPasswordReset,
   createSession,
   destroySession,
+  hashPassword,
   isValidSetupKey,
   loginRateLimited,
   needsSetup,
@@ -22,6 +24,9 @@ import { sendPasswordResetEmail } from "@everfit/core/lib/notify";
 import { adminUrl } from "@everfit/core/lib/email/render";
 
 type FormState = { error?: string } | undefined;
+
+/** A real scrypt hash of nothing anyone knows; only ever compared against. */
+const DUMMY_HASH = hashPassword(randomBytes(16).toString("hex"));
 type ResetState = { error?: string; ok?: boolean } | undefined;
 
 export async function login(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -35,7 +40,10 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
 
   const rows = await db().select().from(adminUsers).where(eq(adminUsers.email, email)).limit(1);
   const user = rows[0];
-  if (!user || !user.active || !verifyPassword(password, user.passwordHash)) {
+  // Hash even when there is no such account, so the response time doesn't
+  // tell an attacker which emails have one.
+  const passwordOk = verifyPassword(password, user?.passwordHash ?? DUMMY_HASH);
+  if (!user || !user.active || !passwordOk) {
     return { error: "That email and password didn't match." };
   }
 

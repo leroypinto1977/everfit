@@ -32,8 +32,13 @@
     "@types/node": "^20",
     "drizzle-kit": "^0.31.10",
     "eslint": "^9",
-    "eslint-config-next": "16.2.9",
+    "eslint-config-next": "16.5.3",
     "typescript": "^5",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.12"
+  },
+  "overrides": {
+    "axios": "^1.22.0",
+    "follow-redirects": "^1.16.3",
+    "form-data": "^4.0.7"
   }
 }

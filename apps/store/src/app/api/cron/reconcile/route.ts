@@ -1,3 +1,4 @@
+import { createHash, timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import { and, eq, gte, lt } from "drizzle-orm";
 import { db } from "@everfit/core/db";
@@ -28,7 +29,9 @@ const BATCH = 50;
 function authorized(req: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret) return false;
-  return req.headers.get("authorization") === `Bearer ${secret}`;
+  // Compare digests in constant time, so response timing can't leak the secret.
+  const digest = (v: string) => createHash("sha256").update(v).digest();
+  return timingSafeEqual(digest(req.headers.get("authorization") ?? ""), digest(`Bearer ${secret}`));
 }
 
 export async function GET(req: Request) {

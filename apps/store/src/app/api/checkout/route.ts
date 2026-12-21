@@ -3,13 +3,14 @@ import { razorpay } from "@everfit/core/lib/razorpay";
 import { saveOrder } from "@everfit/core/lib/orders";
 import { getPurchasableVariant } from "@everfit/core/lib/catalog";
 import { evaluateCoupon } from "@everfit/core/lib/coupons";
+import { parseCheckout } from "@everfit/core/lib/checkout";
 
 export async function POST(req: Request) {
-  const { name, email, phone, address, city, state, pincode, variant: variantKey, coupon } = await req.json();
-
-  if (!name || !email || !phone || !address || !pincode) {
-    return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
+  const parsed = parseCheckout(await req.json().catch(() => null));
+  if ("error" in parsed) {
+    return NextResponse.json({ error: parsed.error }, { status: 400 });
   }
+  const { customer, variant: variantKey, coupon } = parsed;
 
   // Fail fast (before touching the DB) when payments aren't configured, so the
   // client gets a clear message instead of a keyId-less Razorpay modal error.
@@ -38,7 +39,7 @@ export async function POST(req: Request) {
   let discount = 0;
   let couponCode: string | undefined;
   if (coupon) {
-    const result = await evaluateCoupon(String(coupon), variant.price);
+    const result = await evaluateCoupon(coupon, variant.price);
     if ("error" in result) {
       return NextResponse.json({ error: result.error }, { status: 400 });
     }
@@ -61,11 +62,20 @@ export async function POST(req: Request) {
     rzpOrder = await razorpay().orders.create({
       amount,
       currency: "INR",
-      notes: { product: item, customer_name: name, customer_phone: phone, ...(couponCode && { coupon: couponCode }) },
+      notes: {
+        product: item,
+        customer_name: customer.name,
+        customer_phone: customer.phone,
+        ...(couponCode && { coupon: couponCode }),
+      },
     });
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Payment setup failed";
-    return NextResponse.json({ error: message }, { status: 500 });
+    // Log the SDK's message; the customer gets a plain one, not Razorpay internals.
+    console.error("[checkout] Razorpay order create failed:", err);
+    return NextResponse.json(
+      { error: "We couldn't start the payment. Please try again in a moment." },
+      { status: 502 }
+    );
   }
 
   await saveOrder({
@@ -77,7 +87,7 @@ export async function POST(req: Request) {
     couponCode,
     discount,
     unitCost: variant.cost, // snapshot COGS at checkout for margin reporting
-    customer: { name, email, phone, address, city: city ?? "", state: state ?? "", pincode },
+    customer,
   });
 
   return NextResponse.json({
