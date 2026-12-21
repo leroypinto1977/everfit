@@ -288,6 +288,22 @@ export default function TransformPage() {
         </div>
       </section>
 
+      {/* ---------- testimonial videos ---------- */}
+      <section className="bg-brand-soft/60 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHead eyebrow={videos.eyebrow} heading={videos.heading} accent={videos.headingAccent} />
+          <ul className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0">
+            {videos.items.map((v, i) => (
+              <li key={v.id} className="shrink-0 basis-[62%] snap-start sm:basis-[38%] lg:basis-auto">
+                <Reveal delay={i * 0.08}>
+                  <VideoTestimonial id={v.id} poster={v.poster} name={v.name} />
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ---------- the promise: stronger body, disciplined mind, healthier lifestyle ---------- */}
       <section id="promise" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-20 sm:py-28">
         <SectionHead eyebrow={promise.eyebrow} heading={promise.heading} accent={promise.headingAccent} />
@@ -346,42 +362,73 @@ export default function TransformPage() {
         </Reveal>
       </section>
 
-      {/* ---------- the five rules ---------- */}
-      <section id="rules" className="relative scroll-mt-20 overflow-hidden bg-brand text-white">
-        <div className="absolute right-0 top-0 h-[360px] w-[520px] scale-150 rounded-full glow text-white/10" />
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-28">
-          <SectionHead eyebrow={rules.eyebrow} heading={rules.heading} accent={rules.headingAccent} dark />
-          <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {rules.items.map((r, i) => (
-              <Reveal key={r.title} delay={i * 0.08}>
-                <li className="flex h-full flex-col rounded-[2rem] border border-white/15 bg-white/5 p-7 transition duration-300 hover:-translate-y-1 hover:bg-white/10">
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand">
-                    <RuleIcon name={r.icon} className="h-7 w-7" />
-                  </span>
-                  <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-accent-soft">Rule 0{i + 1}</p>
-                  <h3 className="mt-2 font-display text-2xl font-bold leading-snug">{r.title}</h3>
-                  <p className="mt-3 leading-relaxed text-white/70">{r.body}</p>
-                </li>
-              </Reveal>
-            ))}
-          </ol>
-          <Reveal delay={0.2}>
-            <div className="mt-14 flex flex-col items-center gap-8 text-center">
-              <p className="max-w-2xl text-balance font-display text-xl font-bold leading-snug text-white/85 sm:text-2xl">{rules.closing}</p>
-              <BookCall className="bg-accent! shadow-none!" />
+      {/* ---------- coach ---------- */}
+      <section className="bg-brand-soft/60 py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl px-6 items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <Reveal>
+            <div className="relative mx-auto max-w-md">
+              <div className="relative aspect-[635/683] overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-brand-deep shadow-[0_24px_70px_rgba(43,51,125,0.3)]">
+                <Image
+                  src={coach.photo}
+                  alt="Manjula Narayanan, founder of EVHERFIT"
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 450px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-deep/85 via-brand-deep/30 to-transparent p-7 pt-16">
+                  <p className="font-display text-2xl font-bold leading-none text-white">{coach.name}</p>
+                  <p className="mt-2 text-xs uppercase tracking-[0.25em] text-white/75">{coach.title}</p>
+                </div>
+              </div>
+              <div className="absolute -right-3 top-8 hidden max-w-[13rem] rounded-2xl border border-line bg-card/95 px-5 py-3 shadow-[0_12px_36px_rgba(43,51,125,0.16)] sm:block lg:-right-10">
+                <p className="font-display text-sm font-bold leading-snug text-brand">{coach.badge}</p>
+              </div>
             </div>
           </Reveal>
+          <div>
+            <SectionHead eyebrow={coach.eyebrow} heading="Led by Manjula," accent="every step of the way." />
+            <Reveal>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{coach.bio}</p>
+            </Reveal>
+            <div className="mt-10 grid max-w-xl grid-cols-2 gap-4">
+              {coach.achievements.map((a, i) => (
+                <Reveal key={a.label} delay={i * 0.1}>
+                  <div className="rounded-2xl border border-line bg-card px-4 py-6 text-center">
+                    <p className="font-display text-3xl font-bold text-brand lg:text-4xl">{a.value}</p>
+                    <p className="mt-2 text-[0.65rem] uppercase tracking-[0.15em] text-muted sm:text-xs">{a.label}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ---------- before & after ---------- */}
-      <section id="results" className="scroll-mt-20 bg-brand-soft/60 py-20 sm:py-28">
+      {/* ---------- stories ---------- */}
+      <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-6">
-          <SectionHead eyebrow={beforeAfter.eyebrow} heading={beforeAfter.heading} accent={beforeAfter.headingAccent} />
+          <SectionHead eyebrow={stories.eyebrow} heading={stories.heading} accent={stories.headingAccent} />
         </div>
         <Reveal className="mt-10">
-          <Gallery images={beforeAfter.images} alt="Client transformation, before and after" />
+          <Gallery images={stories.screenshots} alt="Client WhatsApp messages" variant="screenshot" reverse />
         </Reveal>
+        <div className="mx-auto max-w-7xl px-6">
+          <Reveal className="mt-14">
+            <div className="rounded-[2rem] border border-line bg-card p-8 shadow-[0_2px_24px_rgba(43,51,125,0.06)] sm:p-11">
+              <h3 className="text-balance font-display text-3xl font-bold leading-tight tracking-tight text-brand sm:text-4xl">
+                {stories.resultsHeading} <span className="text-foreground/55">{stories.resultsAccent}</span>
+              </h3>
+              <ul className="mt-8 grid gap-x-10 gap-y-4 md:grid-cols-2">
+                {stories.results.map((r) => (
+                  <li key={r} className="flex gap-3 leading-relaxed text-foreground/80">
+                    <Bullet />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       {/* ---------- the 100-day roadmap ---------- */}
@@ -424,49 +471,45 @@ export default function TransformPage() {
         </div>
       </section>
 
-      <Scarcity />
-
-      {/* ---------- coach ---------- */}
-      <section className="mx-auto max-w-7xl px-6 py-20 sm:py-28">
-        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <Reveal>
-            <div className="relative mx-auto max-w-md">
-              <div className="relative aspect-[635/683] overflow-hidden rounded-[2rem] bg-gradient-to-br from-brand to-brand-deep shadow-[0_24px_70px_rgba(43,51,125,0.3)]">
-                <Image
-                  src={coach.photo}
-                  alt="Manjula Narayanan, founder of EVHERFIT"
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 450px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-deep/85 via-brand-deep/30 to-transparent p-7 pt-16">
-                  <p className="font-display text-2xl font-bold leading-none text-white">{coach.name}</p>
-                  <p className="mt-2 text-xs uppercase tracking-[0.25em] text-white/75">{coach.title}</p>
-                </div>
-              </div>
-              <div className="absolute -right-3 top-8 hidden max-w-[13rem] rounded-2xl border border-line bg-card/95 px-5 py-3 shadow-[0_12px_36px_rgba(43,51,125,0.16)] sm:block lg:-right-10">
-                <p className="font-display text-sm font-bold leading-snug text-brand">{coach.badge}</p>
-              </div>
+      {/* ---------- the five rules ---------- */}
+      <section id="rules" className="relative scroll-mt-20 overflow-hidden">
+        <div className="absolute right-0 top-0 h-[360px] w-[520px] scale-150 rounded-full glow text-accent/10" />
+        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:py-28">
+          <SectionHead eyebrow={rules.eyebrow} heading={rules.heading} accent={rules.headingAccent} />
+          <ol className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {rules.items.map((r, i) => (
+              <Reveal key={r.title} delay={i * 0.08}>
+                <li className="flex h-full flex-col rounded-[2rem] border border-line bg-card p-7 shadow-[0_2px_24px_rgba(43,51,125,0.06)] transition duration-300 hover:-translate-y-1 hover:border-brand/30 hover:shadow-[0_24px_60px_rgba(43,51,125,0.14)]">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-white">
+                    <RuleIcon name={r.icon} className="h-7 w-7" />
+                  </span>
+                  <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-accent">Rule 0{i + 1}</p>
+                  <h3 className="mt-2 font-display text-2xl font-bold leading-snug text-brand">{r.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">{r.body}</p>
+                </li>
+              </Reveal>
+            ))}
+          </ol>
+          <Reveal delay={0.2}>
+            <div className="mt-14 flex flex-col items-center gap-8 text-center">
+              <p className="max-w-2xl text-balance font-display text-xl font-bold leading-snug text-brand sm:text-2xl">{rules.closing}</p>
+              <BookCall />
             </div>
           </Reveal>
-          <div>
-            <SectionHead eyebrow={coach.eyebrow} heading="Led by Manjula," accent="every step of the way." />
-            <Reveal>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{coach.bio}</p>
-            </Reveal>
-            <div className="mt-10 grid max-w-xl grid-cols-2 gap-4">
-              {coach.achievements.map((a, i) => (
-                <Reveal key={a.label} delay={i * 0.1}>
-                  <div className="rounded-2xl border border-line bg-card px-4 py-6 text-center">
-                    <p className="font-display text-3xl font-bold text-brand lg:text-4xl">{a.value}</p>
-                    <p className="mt-2 text-[0.65rem] uppercase tracking-[0.15em] text-muted sm:text-xs">{a.label}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
+
+      {/* ---------- before & after ---------- */}
+      <section id="results" className="scroll-mt-20 bg-brand-soft/60 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHead eyebrow={beforeAfter.eyebrow} heading={beforeAfter.heading} accent={beforeAfter.headingAccent} />
+        </div>
+        <Reveal className="mt-10">
+          <Gallery images={beforeAfter.images} alt="Client transformation, before and after" />
+        </Reveal>
+      </section>
+
+      <Scarcity />
 
       {/* ---------- support team ---------- */}
       <section className="bg-brand-soft/60 py-20 sm:py-28">
@@ -493,45 +536,6 @@ export default function TransformPage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ---------- stories ---------- */}
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <SectionHead eyebrow={stories.eyebrow} heading={stories.heading} accent={stories.headingAccent} />
-        </div>
-        <Reveal className="mt-10">
-          <Gallery images={stories.screenshots} alt="Client WhatsApp messages" variant="screenshot" reverse />
-        </Reveal>
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mt-20">
-            <SectionHead eyebrow={videos.eyebrow} heading={videos.heading} accent={videos.headingAccent} />
-          </div>
-          <ul className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0">
-            {videos.items.map((v, i) => (
-              <li key={v.id} className="shrink-0 basis-[62%] snap-start sm:basis-[38%] lg:basis-auto">
-                <Reveal delay={i * 0.08}>
-                  <VideoTestimonial id={v.id} poster={v.poster} name={v.name} />
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-          <Reveal className="mt-14">
-            <div className="rounded-[2rem] border border-line bg-card p-8 shadow-[0_2px_24px_rgba(43,51,125,0.06)] sm:p-11">
-              <h3 className="text-balance font-display text-3xl font-bold leading-tight tracking-tight text-brand sm:text-4xl">
-                {stories.resultsHeading} <span className="text-foreground/55">{stories.resultsAccent}</span>
-              </h3>
-              <ul className="mt-8 grid gap-x-10 gap-y-4 md:grid-cols-2">
-                {stories.results.map((r) => (
-                  <li key={r} className="flex gap-3 leading-relaxed text-foreground/80">
-                    <Bullet />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
         </div>
       </section>
 
